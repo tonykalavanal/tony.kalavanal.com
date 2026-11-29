@@ -1,0 +1,12 @@
+{# One card per area, each opening that area's listings on BoldTrail. #}
+<div class="area-grid">
+  {% for a in AREAS %}
+  <a class="area-card" href="{{ BOLDTRAIL_SITE }}/index.php?advanced=1&amp;rtype=grid&amp;display={{ a.name|urlencode }}&amp;pak=area:{{ a.pak }}&amp;beds=0&amp;baths=0&amp;min=0&amp;max=100000000">
+    <img src="{{ SITEURL }}/images/areas/{{ a.image }}.svg" alt="Illustration of {{ a.name }}: {{ a.caption }}" width="600" height="360" loading="lazy">
+    <span class="area-card-body">
+      <span class="area-name">{{ a.name }}</span>
+      <span class="area-link">Homes for sale →</span>
+    </span>
+  </a>
+  {% endfor %}
+</div>

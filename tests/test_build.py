@@ -65,9 +65,50 @@ def test_real_estate_pages_show_licensed_name_and_brokerage(site):
         assert "RE/MAX Nova" in html
 
 
-def test_listings_page_embeds_boldtrail_search(site):
+def test_listings_page_has_search_bar_linked_to_boldtrail(site):
     html = read(site, "listings/index.html")
-    assert 'src="https://tonyjose.remax-ns.ca/embed.php"' in html
+    assert 'action="https://tonyjose.remax-ns.ca/index.php"' in html
+    assert "embed.php" not in html  # the old boxy iframe is gone
+
+
+AREA_CODES = {
+    "Bedford": "g20_dxfwrnmv", "Halifax": "g20_dxftzzrk", "Dartmouth": "g20_dxfy1xn4",
+    "Fall River": "g20_dxfybx75", "Hammonds Plains": "g20_dxfwkwzr", "Lower Sackville": "g20_dxfwxnj1",
+    "Cole Harbour": "g20_dxfy5dud", "Eastern Passage": "g20_dxfvg8u9", "Timberlea": "g20_dxfwj7yz",
+}
+
+
+@pytest.mark.parametrize("path", ["index.html", "listings/index.html"])
+def test_every_area_card_opens_its_boldtrail_search(site, path):
+    html = read(site, path)
+    for name, code in AREA_CODES.items():
+        assert f"pak=area:{code}" in html, f"{name} card missing on {path}"
+        assert f'value="area:{code}"' in html, f"{name} missing from the search dropdown on {path}"
+
+
+def test_homepage_has_big_search_and_portrait(site):
+    html = read(site, "index.html")
+    assert "Search homes" in html
+    assert 'class="portrait-card"' in html
+    assert "halifax-hero.svg" in html
+
+
+def test_illustrations_exist(site):
+    names = ["bedford", "halifax", "dartmouth", "fall-river", "hammonds-plains", "lower-sackville",
+             "cole-harbour", "eastern-passage", "timberlea", "buying", "selling", "just-curious"]
+    for n in names:
+        assert (site / "images" / "areas" / f"{n}.svg").exists(), n
+    assert (site / "images" / "halifax-hero.svg").exists()
+
+
+def test_wording_software_engineer_and_homebase_tool(site):
+    # Decisions (29 Nov 2026): "Software Engineer", not DevOps; Homebase is a tool, not an app.
+    for page in site.rglob("*.html"):
+        text = page.read_text(encoding="utf-8")
+        rel = page.relative_to(site)
+        assert "DevOps" not in text, f"DevOps found in {rel}"
+        for phrase in ["Homebase, an app", "Homebase is an app", "an app that gives realtors", "an app that helps real estate"]:
+            assert phrase not in text, f"'{phrase}' found in {rel}"
 
 
 def test_contact_details(site):
@@ -90,9 +131,9 @@ def test_no_faith_mentions(site):
             assert word not in text, f"'{word}' found in {page.relative_to(site)}"
 
 
-def test_home_value_button_goes_to_selling_section(site):
+def test_selling_card_goes_to_selling_section(site):
     html = read(site, "index.html")
-    assert "buy-sell/#selling\">What&#39;s my home worth?" in html or "buy-sell/#selling\">What's my home worth?" in html
+    assert 'href="/buy-sell/#selling"' in html or 'buy-sell/#selling"' in html
 
 
 def test_footer_does_not_credit_mls_to_brokerage(site):

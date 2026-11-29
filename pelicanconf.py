@@ -37,17 +37,34 @@ HOMEBASE_URL = "https://homebaseplatform.com"
 BOLDTRAIL_SITE = "https://tonyjose.remax-ns.ca"
 BOLDTRAIL_SEARCH_EMBED = "https://tonyjose.remax-ns.ca/embed.php"
 
-SERVICE_AREAS = [
-    "Bedford",
-    "Lower Sackville",
-    "Halifax",
-    "Dartmouth",
-    "Cole Harbour",
-    "Timberlea",
-    "Eastern Passage",
-    "Hammonds Plains",
-    "Fall River",
+# Areas I serve. "pak" is BoldTrail's area code (from the Featured Areas links on
+# tonyjose.remax-ns.ca), used to open a search filtered to that area.
+# "image" is the hand-drawn illustration in content/images/areas/.
+AREAS = [
+    {"name": "Bedford", "pak": "g20_dxfwrnmv", "image": "bedford",
+     "caption": "Bedford Basin waterfront"},
+    {"name": "Halifax", "pak": "g20_dxftzzrk", "image": "halifax",
+     "caption": "Harbourfront and Central Library"},
+    {"name": "Dartmouth", "pak": "g20_dxfy1xn4", "image": "dartmouth",
+     "caption": "Paddling on Lake Banook"},
+    {"name": "Fall River", "pak": "g20_dxfybx75", "image": "fall-river",
+     "caption": "Shubenacadie Canal and Lake Thomas"},
+    {"name": "Hammonds Plains", "pak": "g20_dxfwkwzr", "image": "hammonds-plains",
+     "caption": "Lakes, woods and golf"},
+    {"name": "Lower Sackville", "pak": "g20_dxfwxnj1", "image": "lower-sackville",
+     "caption": "Parks, trails and family homes"},
+    {"name": "Cole Harbour", "pak": "g20_dxfy5dud", "image": "cole-harbour",
+     "caption": "Heritage farm and salt marsh"},
+    {"name": "Eastern Passage", "pak": "g20_dxfvg8u9", "image": "eastern-passage",
+     "caption": "Fisherman's Cove"},
+    {"name": "Timberlea", "pak": "g20_dxfwj7yz", "image": "timberlea",
+     "caption": "BLT Trail and Governor's Lake"},
 ]
+SERVICE_AREAS = [a["name"] for a in AREAS]
+
+# Search filters shown in the hero search bar
+PRICE_OPTIONS = [300000, 400000, 500000, 600000, 750000, 1000000, 1500000]
+BEDS_OPTIONS = [1, 2, 3, 4, 5]
 
 # Top navigation: (label, url)
 MENU = [

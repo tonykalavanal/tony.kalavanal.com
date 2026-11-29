@@ -1,9 +1,9 @@
 Title: Homebase
 Slug: homebase
 Intro: Be on your leads' phone. All the time.
-Summary: Homebase gives realtors a branded community inside an app their leads keep. Built in Halifax by Teyome.
+Summary: Homebase is a tool that gives realtors a branded community their leads keep on their phones. Built in Halifax by Teyome.
 
-[Homebase](https://homebaseplatform.com) gives realtors their own branded community inside an app their leads keep. Listings, updates and events go straight to the people you've met, with no algorithm and no competing agents.
+[Homebase](https://homebaseplatform.com) is a tool for realtors: a web dashboard where you run your own branded community, and an app your leads keep on their phones. Listings, updates and events go straight to the people you've met, with no algorithm and no competing agents.
 
 I'm building it as a co-founder of [Teyome](https://teyome.com), here in Halifax.
 

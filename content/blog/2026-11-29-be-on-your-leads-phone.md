@@ -2,6 +2,7 @@ Title: Be on your leads' phone: why the best realtors stay present, not pushy
 Date: 2026-11-29
 Category: Homebase
 Slug: be-on-your-leads-phone
+Image: images/blog/homebase-phone.svg
 Summary: Leads don't forget you because they didn't like you. They forget you because nothing of yours lives where their attention is: their phone.
 
 Every realtor knows the feeling. You meet someone great at an open house. They're thinking about buying in the spring. You swap numbers, add them to your CRM, and promise yourself you'll follow up.
@@ -18,7 +19,7 @@ The problem isn't effort. It's **presence**. Leads don't forget you because they
 
 ## What staying present looks like
 
-That gap is why we built [Homebase](https://homebaseplatform.com) at Teyome. Homebase gives a realtor their own branded community inside an app their leads keep. When you post a new listing, a market update or an event, it goes straight to the people you've actually met. There's no algorithm deciding who sees it, and no competing agents beside you.
+That gap is why we built [Homebase](https://homebaseplatform.com) at Teyome. Homebase is a tool that gives a realtor their own branded community, with an app their leads keep on their phones. When you post a new listing, a market update or an event, it goes straight to the people you've actually met. There's no algorithm deciding who sees it, and no competing agents beside you.
 
 A few things I've learned as a REALTOR® and as the person building it:
 

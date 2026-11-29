@@ -17,3 +17,5 @@ Plan and decisions: the "Personal Website Plan — tony.kalavanal.com" doc in th
 - Colour palette: Teyome dawn (see `themes/dawn/static/css/style.css`).
 - Listings via BoldTrail embeds and links; no WordPress.
 - Contact: email, LinkedIn, GitHub only.
+- Say "Software Engineer", never "DevOps Engineer". Homebase is a "tool" (web dashboard, app and more), never "an app". Tests check both.
+- Pictures are hand-drawn SVG illustrations in the Teyome dawn palette, not stock photos.

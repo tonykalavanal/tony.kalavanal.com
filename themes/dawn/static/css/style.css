@@ -80,20 +80,44 @@ p { margin: 0 0 1em; }
 .text-link { font-weight: 600; text-decoration: none; }
 .text-link:hover { text-decoration: underline; }
 
-/* Hero */
-.hero { background: var(--header); padding: 56px 0 64px; }
-.hero-inner { display: flex; gap: 40px; align-items: center; }
-.headshot { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; border: 5px solid var(--butter); background: var(--lilac); flex-shrink: 0; }
-.subline { font-size: 1.15rem; color: var(--muted); max-width: 40ch; }
-.role-line { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
-.role-line span { font-size: 0.85rem; background: var(--white); border: 1px solid var(--line); padding: 3px 12px; border-radius: 999px; color: var(--muted); }
+/* Hero: illustrated Halifax banner with search and portrait */
+.hero { position: relative; overflow: hidden; background: var(--header); }
+.hero-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
+.hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(16, 26, 74, 0.72) 0%, rgba(16, 26, 74, 0.55) 45%, rgba(16, 26, 74, 0.25) 100%); }
+.hero-inner { position: relative; display: flex; align-items: center; gap: 48px; padding-top: 72px; padding-bottom: 80px; flex-wrap: wrap; }
+.hero-text { flex: 1 1 560px; min-width: 0; }
+.hero h1 { color: var(--white); font-size: clamp(2.2rem, 5vw, 3.6rem); margin-bottom: 0.35em; }
+.hero-roles { color: var(--butter); font-weight: 600; font-size: 0.95rem; letter-spacing: 0.02em; margin-bottom: 0.6em; }
+.hero .subline { color: #EEF0FF; font-size: 1.2rem; max-width: 36ch; }
+.hero-alt-search { display: inline-block; margin-top: 14px; color: var(--butter); font-weight: 600; font-size: 0.95rem; }
+.hero-compact .hero-inner { padding-top: 56px; padding-bottom: 60px; }
+
+.portrait-card { flex: 0 0 320px; margin: 0; background: var(--white); border-radius: 26px; padding: 14px 14px 18px; text-align: center; }
+.portrait-card img { display: block; width: 100%; height: 320px; object-fit: cover; border-radius: 18px; background: var(--header); }
+.portrait-card figcaption { display: flex; flex-direction: column; gap: 2px; margin-top: 12px; color: var(--muted); font-size: 0.92rem; }
+.portrait-card strong { color: var(--ink); font-size: 1.2rem; }
+
+/* Search bar */
+.search-bar { display: flex; flex-wrap: wrap; gap: 8px; background: var(--white); border-radius: 18px; padding: 10px; margin-top: 1.4rem; }
+.search-field { flex: 1 1 110px; display: flex; flex-direction: column; padding: 6px 14px; border-right: 1px solid #E4E7F5; min-width: 0; }
+.search-where { flex: 1.6 1 170px; }
+.search-field span { font-size: 0.78rem; font-weight: 600; color: var(--muted); }
+.search-field select { border: 0; background: transparent; font: inherit; font-size: 1.05rem; color: var(--ink); padding: 4px 0; cursor: pointer; }
+.search-button { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 10px; background: #5B6FD6; color: var(--white); border: 0; border-radius: 12px; padding: 0 24px; min-height: 62px; font: inherit; font-size: 1.1rem; font-weight: 700; cursor: pointer; }
+.search-button:hover { background: #4C5FC4; }
 
 @media (max-width: 760px) {
-  .hero { padding: 36px 0 44px; text-align: center; }
-  .hero-inner { flex-direction: column; gap: 20px; }
-  .headshot { width: 128px; height: 128px; }
-  .subline { margin-left: auto; margin-right: auto; }
-  .role-line, .hero .actions { justify-content: center; }
+  .hero-shade { background: rgba(16, 26, 74, 0.55); }
+  .hero-inner { padding-top: 32px; padding-bottom: 40px; gap: 24px; flex-direction: column-reverse; }
+  .hero-text { flex-basis: auto; width: 100%; text-align: center; }
+  .hero .subline { margin-left: auto; margin-right: auto; }
+  .portrait-card { flex: 0 0 auto; width: 170px; padding: 6px; border-radius: 50%; }
+  .portrait-card img { height: 158px; border-radius: 50%; }
+  .portrait-card figcaption { display: none; }
+  .search-bar { flex-direction: column; text-align: left; }
+  .search-field, .search-where { flex: 0 0 auto; border-right: 0; border-bottom: 1px solid #E4E7F5; padding: 8px 12px; }
+  .hero-roles { font-size: 0.82rem; }
+  .search-button { justify-content: center; min-height: 56px; }
 }
 
 /* Sections and cards */
@@ -151,3 +175,56 @@ p { margin: 0 0 1em; }
 .footer-links a:hover { color: var(--link); }
 .legal { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); }
 .legal p { font-size: 0.78rem; color: var(--muted); margin-bottom: 6px; }
+
+/* Section helpers */
+.section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+.section-head h2 { margin-bottom: 0.2em; }
+.muted { color: var(--muted); margin: 0; }
+
+/* Area cards */
+.area-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+.area-card { display: block; background: var(--white); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; text-decoration: none; color: var(--ink); transition: border-color .15s, transform .15s; }
+.area-card:hover { border-color: var(--periwinkle-deep); transform: translateY(-2px); }
+.area-card img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 3; object-fit: cover; }
+.area-card-body { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px 16px; gap: 8px; }
+.area-name { font-weight: 700; font-size: 1.1rem; }
+.area-link { color: var(--link); font-weight: 600; font-size: 0.9rem; }
+@media (max-width: 760px) { .area-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .area-card-body { flex-direction: column; align-items: flex-start; padding: 10px 12px; } .area-link { display: none; } }
+
+/* Photo cards */
+.photo-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.photo-card > img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 3; object-fit: cover; }
+.photo-card-body { padding: 18px 20px 22px; }
+.photo-card-body h3 { margin: 4px 0 6px; }
+.photo-card-body p { color: var(--muted); }
+.link-card .photo-card-body h3 { color: var(--ink); }
+
+/* Meet Tony */
+.meet { display: flex; gap: 48px; align-items: center; flex-wrap: wrap; }
+.meet-photo { width: 280px; height: 280px; object-fit: cover; border-radius: 24px; border: 6px solid var(--white); background: var(--white); }
+.meet > div { flex: 1 1 380px; }
+.btn-dark { background: var(--ink); color: var(--white); }
+.btn-dark:hover { background: #3A4566; }
+@media (max-width: 760px) { .meet { text-align: center; justify-content: center; } .meet-photo { width: 180px; height: 180px; border-radius: 50%; } }
+
+/* More than real estate */
+.section-dark { background: var(--ink); color: var(--white); }
+.section-dark h2 { color: var(--white); }
+.eyebrow-light { color: var(--lilac); font-weight: 600; }
+.lead-light { color: #DDE2F5; max-width: 60ch; margin-bottom: 28px; }
+.section-dark .card { border: 0; color: var(--ink); }
+.card .text-link { color: var(--link); display: inline-block; margin-top: 6px; }
+.brand-tile { height: 150px; background: var(--header); display: flex; align-items: center; justify-content: center; gap: 14px; }
+.brand-teyome { font-size: 1.8rem; font-weight: 800; color: #2563EB; letter-spacing: -0.02em; }
+.brand-homebase { font-size: 1.6rem; font-weight: 700; color: #138D68; }
+.brand-divider { width: 1px; height: 36px; background: #C9CFEA; }
+.terminal-tile { height: 150px; background: #1B2338; padding: 22px; display: flex; flex-direction: column; gap: 2px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.82rem; color: #A9B9FF; }
+.terminal-tile b { color: var(--butter); font-weight: 400; }
+.terminal-tile .ok { color: var(--mint, #9FD3B4); }
+.terminal-tile .done { color: var(--lilac); }
+
+/* Blog cards with images */
+.post-card { padding: 0; overflow: hidden; }
+.post-card-image { display: block; width: 100%; height: auto; aspect-ratio: 5 / 3; object-fit: cover; }
+.post-card-body { padding: 20px; }
+.article-image { display: block; width: 100%; max-width: 720px; height: auto; border-radius: 18px; margin: 0 auto; }
