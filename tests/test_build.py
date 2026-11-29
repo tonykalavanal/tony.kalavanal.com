@@ -88,3 +88,15 @@ def test_no_faith_mentions(site):
         text = page.read_text(encoding="utf-8").lower()
         for word in words:
             assert word not in text, f"'{word}' found in {page.relative_to(site)}"
+
+
+def test_home_value_button_goes_to_selling_section(site):
+    html = read(site, "index.html")
+    assert "buy-sell/#selling\">What&#39;s my home worth?" in html or "buy-sell/#selling\">What's my home worth?" in html
+
+
+def test_footer_does_not_credit_mls_to_brokerage(site):
+    # The MLS® system belongs to the real estate board, not RE/MAX Nova.
+    html = read(site, "index.html")
+    assert "RE/MAX Nova's MLS" not in html
+    assert "deemed reliable but not guaranteed" in html

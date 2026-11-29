@@ -21,7 +21,7 @@ Summary: How Tony Jose, REALTOR® with RE/MAX Nova, helps buyers and sellers in 
 4. **Offers and negotiation.** I'll walk you through each offer and negotiate on your behalf.
 5. **Closing.** I coordinate with lawyers and the buyer's agent until the keys change hands.
 
-[Find out what your home is worth](https://tonyjose.remax-ns.ca/)
+[Ask me what your home is worth](mailto:tonyjose@remaxnova.ca?subject=Home%20value%20request)
 
 ## Not ready yet?
 
