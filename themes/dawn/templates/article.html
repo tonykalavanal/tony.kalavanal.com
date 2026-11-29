@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ article.title }} | {{ SITENAME }}{% endblock %}
+{% block description %}{{ article.summary|striptags|truncate(155) }}{% endblock %}
+
+{% block content %}
+<article>
+  <header class="page-header">
+    <div class="container narrow">
+      <a class="tag" href="{{ SITEURL }}/{{ article.category.url }}">{{ article.category }}</a>
+      <h1>{{ article.title }}</h1>
+      <p class="meta">By {{ article.author }} · <time datetime="{{ article.date.isoformat() }}">{{ article.locale_date }}</time></p>
+    </div>
+  </header>
+  <div class="section">
+    <div class="container narrow prose">
+      {{ article.content }}
+    </div>
+  </div>
+</article>
+{% include "partials/contact_band.html" %}
+{% endblock %}
