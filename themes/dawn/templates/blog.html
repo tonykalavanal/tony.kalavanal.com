@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Blog | {{ SITENAME }}{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div class="container">
+    <h1>Blog</h1>
+    <p class="lead">Notes on Halifax real estate, Homebase, software engineering and building a startup.</p>
+    <ul class="chips chip-links">
+      {% for category, _ in categories %}
+      <li><a href="{{ SITEURL }}/{{ category.url }}">{{ category }}</a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="cards three">
+      {% for article in articles %}
+      {% include "partials/post_card.html" %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

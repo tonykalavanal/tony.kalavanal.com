@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}{{ LICENSED_NAME }}, REALTOR® in Halifax | {{ SITENAME }}{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero-inner">
+    <img class="headshot" src="{{ SITEURL }}/{{ HEADSHOT }}" alt="Tony Jose Kalavanal" width="160" height="160">
+    <div class="hero-text">
+      <h1>{{ HEADLINE }}</h1>
+      <p class="subline">{{ SUBLINE }}</p>
+      <p class="role-line">{% for role in ROLE_LINE %}<span>{{ role }}</span>{% endfor %}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="{{ SITEURL }}/listings/">Search listings</a>
+        <a class="btn btn-sun" href="{{ SITEURL }}/buy-sell/#selling">What's my home worth?</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>How I can help</h2>
+    <div class="cards three">
+      <a class="card link-card" href="{{ SITEURL }}/buy-sell/#buying">
+        <h3>Buying</h3>
+        <p>From your first viewing to getting the keys, I'll help you understand the market and make a confident offer.</p>
+      </a>
+      <a class="card link-card" href="{{ SITEURL }}/buy-sell/#selling">
+        <h3>Selling</h3>
+        <p>Honest pricing, a clear plan, and steady communication from listing day to closing.</p>
+      </a>
+      <a class="card link-card" href="{{ SITEURL }}/contact/">
+        <h3>Just curious</h3>
+        <p>Not ready yet? Ask me anything about the Halifax market. No pressure, no obligation.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="container">
+    <h2>Areas I serve</h2>
+    <ul class="chips">
+      {% for area in SERVICE_AREAS %}<li>{{ area }}</li>{% endfor %}
+    </ul>
+    <p><a class="text-link" href="{{ SITEURL }}/listings/">Browse homes for sale in these areas →</a></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="feature">
+      <div>
+        <p class="eyebrow">Co-Founder, Teyome</p>
+        <h2>Homebase: be on your leads' phone. All the time.</h2>
+        <p>I also build Homebase, an app that gives realtors their own branded community, so the people they've met keep hearing from them.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-quiet" href="{{ SITEURL }}/homebase/">About Homebase</a>
+        <a class="text-link" href="{{ HOMEBASE_URL }}" rel="noopener">homebaseplatform.com →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if articles %}
+<section class="section">
+  <div class="container">
+    <h2>From the blog</h2>
+    <div class="cards three">
+      {% for article in articles[:3] %}
+      {% include "partials/post_card.html" %}
+      {% endfor %}
+    </div>
+    <p><a class="text-link" href="{{ SITEURL }}/blog/">All posts →</a></p>
+  </div>
+</section>
+{% endif %}
+
+{% include "partials/contact_band.html" %}
+{% endblock %}

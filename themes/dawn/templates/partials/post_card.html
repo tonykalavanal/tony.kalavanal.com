@@ -1,0 +1,6 @@
+<article class="card post-card">
+  <a class="tag" href="{{ SITEURL }}/{{ article.category.url }}">{{ article.category }}</a>
+  <h3><a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a></h3>
+  <p class="meta"><time datetime="{{ article.date.isoformat() }}">{{ article.locale_date }}</time></p>
+  <p>{{ article.summary|striptags|truncate(160) }}</p>
+</article>
