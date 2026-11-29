@@ -12,6 +12,7 @@
     </div>
   </header>
   <div class="section">
+    {% if article.image %}<div class="container narrow"><img class="article-image" src="{{ SITEURL }}/{{ article.image }}" alt="" width="600" height="360"></div>{% endif %}
     <div class="container narrow prose">
       {{ article.content }}
     </div>

@@ -1,6 +1,9 @@
 <article class="card post-card">
-  <a class="tag" href="{{ SITEURL }}/{{ article.category.url }}">{{ article.category }}</a>
-  <h3><a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a></h3>
-  <p class="meta"><time datetime="{{ article.date.isoformat() }}">{{ article.locale_date }}</time></p>
-  <p>{{ article.summary|striptags|truncate(160) }}</p>
+  {% if article.image %}<a href="{{ SITEURL }}/{{ article.url }}" tabindex="-1" aria-hidden="true"><img class="post-card-image" src="{{ SITEURL }}/{{ article.image }}" alt="" width="600" height="360" loading="lazy"></a>{% endif %}
+  <div class="post-card-body">
+    <a class="tag" href="{{ SITEURL }}/{{ article.category.url }}">{{ article.category }}</a>
+    <h3><a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a></h3>
+    <p class="meta"><time datetime="{{ article.date.isoformat() }}">{{ article.locale_date }}</time></p>
+    <p>{{ article.summary|striptags|truncate(160) }}</p>
+  </div>
 </article>

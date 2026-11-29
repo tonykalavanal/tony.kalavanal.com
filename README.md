@@ -54,6 +54,14 @@ One-time setup on GitHub: **Settings → Pages → Source: GitHub Actions**, the
 
 DNS (GoDaddy): remove the forward to RE/MAX and add a `CNAME` record for `tony` pointing to `tonykalavanal.github.io`.
 
-## Listings
+## Listings and search
 
-Listings come from BoldTrail (RE/MAX MAXTech). The Listings page embeds the BoldTrail property search (`https://tonyjose.remax-ns.ca/embed.php`). Embed codes live in BoldTrail under **Web & IDX → Embeds**.
+Listings come from BoldTrail (RE/MAX MAXTech) on tonyjose.remax-ns.ca. The site has its own search bar (`themes/dawn/templates/partials/search_form.html`) and area cards (`partials/area_cards.html`). Both open filtered results on BoldTrail using its search URL:
+
+`https://tonyjose.remax-ns.ca/index.php?advanced=1&rtype=grid&display=<Area>&pak=area:<code>&beds=<n>&baths=0&min=0&max=<price>`
+
+Each area's `<code>` is in `AREAS` in `pelicanconf.py` (taken from the Featured Areas links on the BoldTrail site).
+
+## Illustrations
+
+All pictures are hand-drawn SVGs in the Teyome dawn palette: `content/images/halifax-hero.svg`, `content/images/areas/*.svg` (one per area, plus buying/selling/just-curious) and `content/images/blog/*.svg`. A blog post shows one with `Image: images/blog/<file>.svg` in its header.

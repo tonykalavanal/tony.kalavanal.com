@@ -1,0 +1,54 @@
+{# Hero search bar. Opens filtered listing results on Tony's BoldTrail (RE/MAX Nova) site. #}
+<form class="search-bar" action="{{ BOLDTRAIL_SITE }}/index.php" method="get" data-search-form>
+  <input type="hidden" name="advanced" value="1">
+  <input type="hidden" name="rtype" value="grid">
+  <input type="hidden" name="baths" value="0">
+  <input type="hidden" name="min" value="0">
+  <input type="hidden" name="display" value="" data-search-display>
+  <label class="search-field search-where">
+    <span>Where</span>
+    <select name="pak" data-search-area>
+      <option value="">All areas I serve</option>
+      {% for a in AREAS %}<option value="area:{{ a.pak }}">{{ a.name }}</option>{% endfor %}
+    </select>
+  </label>
+  <label class="search-field">
+    <span>Max price</span>
+    <select name="max">
+      <option value="100000000">Any price</option>
+      {% for p in PRICE_OPTIONS %}<option value="{{ p }}">${{ "{:,}".format(p) }}</option>{% endfor %}
+    </select>
+  </label>
+  <label class="search-field">
+    <span>Beds</span>
+    <select name="beds">
+      <option value="0">Any</option>
+      {% for b in BEDS_OPTIONS %}<option value="{{ b }}">{{ b }}+</option>{% endfor %}
+    </select>
+  </label>
+  <button type="submit" class="search-button">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
+    Search homes
+  </button>
+</form>
+<script>
+  // Small enhancement: label the results page with the chosen area,
+  // and leave out the area filter entirely when "All areas" is chosen.
+  document.querySelectorAll('[data-search-form]').forEach(function (form) {
+    // If the visitor comes Back to this page, the browser may restore it with
+    // the area dropdown still disabled from the last search: switch it back on.
+    window.addEventListener('pageshow', function () {
+      form.querySelector('[data-search-area]').disabled = false;
+    });
+    form.addEventListener('submit', function () {
+      var area = form.querySelector('[data-search-area]');
+      var display = form.querySelector('[data-search-display]');
+      if (area.value) {
+        display.value = area.options[area.selectedIndex].text;
+      } else {
+        area.disabled = true;
+        display.value = 'Halifax region';
+      }
+    });
+  });
+</script>
