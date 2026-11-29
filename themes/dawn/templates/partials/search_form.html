@@ -35,6 +35,11 @@
   // Small enhancement: label the results page with the chosen area,
   // and leave out the area filter entirely when "All areas" is chosen.
   document.querySelectorAll('[data-search-form]').forEach(function (form) {
+    // If the visitor comes Back to this page, the browser may restore it with
+    // the area dropdown still disabled from the last search: switch it back on.
+    window.addEventListener('pageshow', function () {
+      form.querySelector('[data-search-area]').disabled = false;
+    });
     form.addEventListener('submit', function () {
       var area = form.querySelector('[data-search-area]');
       var display = form.querySelector('[data-search-display]');
