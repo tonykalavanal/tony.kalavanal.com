@@ -24,7 +24,7 @@ SUBLINE = (
     "Honest advice and no pressure, whether you're ready now, "
     "next year, or just curious."
 )
-ROLE_LINE = ["REALTOR®", "Software Engineer", "Startup Founder"]
+ROLE_LINE = ["REALTOR®", "Software Engineer", "Startup Co-Founder"]
 HEADSHOT = "images/tony-headshot.jpg"  # replace the file to change the photo
 
 CONTACT_EMAIL = "tonyjose@remaxnova.ca"

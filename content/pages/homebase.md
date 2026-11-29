@@ -5,7 +5,7 @@ Summary: Homebase gives realtors a branded community inside an app their leads k
 
 [Homebase](https://homebaseplatform.com) gives realtors their own branded community inside an app their leads keep. Listings, updates and events go straight to the people you've met, with no algorithm and no competing agents.
 
-I'm building it as the founder and CEO of [Teyome](https://teyome.com), here in Halifax.
+I'm building it as a co-founder of [Teyome](https://teyome.com), here in Halifax.
 
 ## Why Homebase
 

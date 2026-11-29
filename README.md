@@ -1,6 +1,6 @@
 # tony.kalavanal.com
 
-Personal website of Tony Jose Kalavanal: REALTOR® with RE/MAX Nova, software engineer, and founder and CEO of Teyome.
+Personal website of Tony Jose Kalavanal: REALTOR® with RE/MAX Nova, software engineer, and co-founder of Teyome.
 
 Built with [Pelican](https://getpelican.com) (Python) and a custom theme ("Teyome dawn"). Hosted on GitHub Pages.
 

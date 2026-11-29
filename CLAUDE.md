@@ -11,7 +11,7 @@ Plan and decisions: the "Personal Website Plan — tony.kalavanal.com" doc in th
 ## Decisions to respect
 - Real estate first. Headline: "Real estate as a service, not a sale".
 - Brand name "Tony Jose Kalavanal"; licensed name "Tony Jose, REALTOR®" with "RE/MAX Nova" on all real-estate content.
-- Teyome title: Founder and CEO. No details about anyone else at Teyome.
+- Teyome title: Co-Founder. No details about anyone else at Teyome.
 - No mention of faith anywhere on the site (a test checks this).
 - Don't recreate RE/MAX's red-over-white-over-blue bar as decoration.
 - Colour palette: Teyome dawn (see `themes/dawn/static/css/style.css`).

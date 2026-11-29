@@ -53,7 +53,7 @@ def test_page_exists(site, path):
 def test_homepage_has_headline_and_role_line(site):
     html = read(site, "index.html")
     assert "Real estate as a service, not a sale" in html
-    for role in ["REALTOR®", "Software Engineer", "Startup Founder"]:
+    for role in ["REALTOR®", "Software Engineer", "Startup Co-Founder"]:
         assert role in html
 
 
@@ -100,3 +100,11 @@ def test_footer_does_not_credit_mls_to_brokerage(site):
     html = read(site, "index.html")
     assert "RE/MAX Nova's MLS" not in html
     assert "deemed reliable but not guaranteed" in html
+
+
+def test_teyome_title_is_co_founder(site):
+    # Decision (29 Nov 2026): the site says Co-Founder, matching LinkedIn.
+    for page in site.rglob("*.html"):
+        text = page.read_text(encoding="utf-8")
+        assert "Founder and CEO" not in text, f"old title found in {page.relative_to(site)}"
+    assert "Co-Founder, Teyome" in read(site, "about/index.html")
