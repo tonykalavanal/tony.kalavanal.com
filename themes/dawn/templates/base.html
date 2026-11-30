@@ -6,6 +6,11 @@
   <title>{% block title %}{{ SITENAME }}{% endblock %}</title>
   <meta name="description" content="{% block description %}{{ LICENSED_NAME }}, REALTOR® with {{ BROKERAGE }}, serving Halifax, Dartmouth, Bedford and surrounding communities. {{ HEADLINE }}.{% endblock %}">
   <meta name="theme-color" content="#EEF0FF">
+  {# Favicon: TK on periwinkle (files in content/extra/, served from the site root) #}
+  <link rel="icon" href="{{ SITEURL }}/favicon.ico" sizes="32x32">
+  <link rel="icon" href="{{ SITEURL }}/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{ SITEURL }}/apple-touch-icon.png">
+  <link rel="manifest" href="{{ SITEURL }}/site.webmanifest">
   {% set page_path = (output_file or '')|replace('index.html', '') %}
   {% if SITEURL %}
   <link rel="canonical" href="{{ SITEURL }}/{{ page_path }}">

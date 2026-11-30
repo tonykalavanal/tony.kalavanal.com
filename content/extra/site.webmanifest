@@ -1,0 +1,11 @@
+{
+  "name": "Tony Jose Kalavanal",
+  "short_name": "Tony Jose",
+  "icons": [
+    {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"}
+  ],
+  "theme_color": "#EEF0FF",
+  "background_color": "#FBFBFF",
+  "display": "browser"
+}
