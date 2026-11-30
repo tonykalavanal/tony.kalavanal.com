@@ -149,3 +149,52 @@ def test_teyome_title_is_co_founder(site):
         text = page.read_text(encoding="utf-8")
         assert "Founder and CEO" not in text, f"old title found in {page.relative_to(site)}"
     assert "Co-Founder, Teyome" in read(site, "about/index.html")
+
+
+# --- Search engines and link previews -----------------------------------------
+
+def test_sitemap_lists_every_page(site):
+    sitemap = (site / "sitemap.xml").read_text()
+    for path in ["", "about/", "listings/", "buy-sell/", "contact/", "homebase/", "blog/"]:
+        assert f"<loc>https://tony.kalavanal.com/{path}</loc>" in sitemap
+    assert "be-on-your-leads-phone" in sitemap  # blog posts too
+
+
+def test_robots_points_to_sitemap(site):
+    robots = (site / "robots.txt").read_text()
+    assert "Sitemap: https://tony.kalavanal.com/sitemap.xml" in robots
+    assert "Disallow: /" not in robots
+
+
+def test_canonical_and_link_preview_tags(site):
+    about = (site / "about" / "index.html").read_text()
+    assert '<link rel="canonical" href="https://tony.kalavanal.com/about/">' in about
+    assert '<meta property="og:url" content="https://tony.kalavanal.com/about/">' in about
+    assert 'og:image" content="https://tony.kalavanal.com/images/social-card.png"' in about
+    assert '<meta property="og:title" content="About | Tony Jose Kalavanal">' in about
+    home = (site / "index.html").read_text()
+    assert '<link rel="canonical" href="https://tony.kalavanal.com/">' in home
+    assert (site / "images" / "social-card.png").exists()
+
+
+def test_homepage_title_names_licence_and_brokerage(site):
+    home = (site / "index.html").read_text()
+    assert "<title>Tony Jose, REALTOR® in Halifax | RE/MAX Nova | Tony Jose Kalavanal</title>" in home
+    listings = (site / "listings" / "index.html").read_text()
+    assert "<title>Homes for sale in Halifax, Dartmouth and Bedford | Tony Jose, REALTOR®</title>" in listings
+
+
+def test_homepage_structured_data_is_valid(site):
+    import json
+    import re
+
+    home = (site / "index.html").read_text()
+    block = re.search(r'<script type="application/ld\+json">(.*?)</script>', home, re.S)
+    assert block, "homepage needs schema.org data"
+    data = json.loads(block.group(1))
+    assert data["@type"] == "RealEstateAgent"
+    assert data["name"] == "Tony Jose, REALTOR®"
+    assert data["parentOrganization"]["name"] == "RE/MAX Nova"
+    assert len(data["areaServed"]) == 9
+    # only the homepage carries it
+    assert "application/ld+json" not in (site / "about" / "index.html").read_text()

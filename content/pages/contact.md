@@ -1,5 +1,6 @@
 Title: Contact
 Slug: contact
+Seo_title: Contact Tony Jose, REALTOR® | RE/MAX Nova, Halifax
 Intro: Questions about buying, selling, or the Halifax market? I'm happy to help.
 Summary: Contact Tony Jose, REALTOR® with RE/MAX Nova in Halifax.
 Contact_band: no
