@@ -107,11 +107,14 @@ DEFAULT_PAGINATION = False
 SUMMARY_MAX_LENGTH = 40
 
 # --- Static files -------------------------------------------------------------
-STATIC_PATHS = ["images", "extra/CNAME", "extra/robots.txt"]
-EXTRA_PATH_METADATA = {
-    "extra/CNAME": {"path": "CNAME"},
-    "extra/robots.txt": {"path": "robots.txt"},
-}
+# Files in content/extra/ are copied to the site root (favicons must live at /favicon.ico).
+ROOT_FILES = [
+    "CNAME", "robots.txt",
+    "favicon.ico", "favicon.svg", "apple-touch-icon.png",
+    "icon-192.png", "icon-512.png", "site.webmanifest",
+]
+STATIC_PATHS = ["images"] + [f"extra/{name}" for name in ROOT_FILES]
+EXTRA_PATH_METADATA = {f"extra/{name}": {"path": name} for name in ROOT_FILES}
 
 # --- Search engines -----------------------------------------------------------
 # sitemap.xml lists every page and post so Google can find them.

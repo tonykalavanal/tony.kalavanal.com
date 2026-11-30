@@ -198,3 +198,19 @@ def test_homepage_structured_data_is_valid(site):
     assert len(data["areaServed"]) == 9
     # only the homepage carries it
     assert "application/ld+json" not in (site / "about" / "index.html").read_text()
+
+
+def test_favicon_files_and_tags(site):
+    for name in ["favicon.ico", "favicon.svg", "apple-touch-icon.png",
+                 "icon-192.png", "icon-512.png", "site.webmanifest"]:
+        assert (site / name).exists(), name
+    import json
+    manifest = json.loads((site / "site.webmanifest").read_text())
+    assert {i["sizes"] for i in manifest["icons"]} == {"192x192", "512x512"}
+    svg = (site / "favicon.svg").read_text()
+    assert "<text" not in svg  # letters are paths, so no font is needed
+    for page in ["index.html", "about/index.html", "blog/be-on-your-leads-phone/index.html"]:
+        html = (site / page).read_text()
+        assert '<link rel="icon" href="https://tony.kalavanal.com/favicon.ico"' in html
+        assert 'href="https://tony.kalavanal.com/favicon.svg" type="image/svg+xml"' in html
+        assert '<link rel="apple-touch-icon" href="https://tony.kalavanal.com/apple-touch-icon.png">' in html

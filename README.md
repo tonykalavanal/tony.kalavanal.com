@@ -74,5 +74,7 @@ All pictures are hand-drawn SVGs in the Teyome dawn palette: `content/images/hal
 - Every page gets a canonical link and Open Graph tags (`base.html`). The shared-link image is
   `content/images/social-card.png` (1200x630).
 - The homepage carries schema.org `RealEstateAgent` data (name, brokerage, areas served).
+- Favicon ("TK" on periwinkle): `content/extra/favicon.ico`, `favicon.svg`, `apple-touch-icon.png`,
+  `icon-192.png`, `icon-512.png`, `site.webmanifest`. They are copied to the site root (`ROOT_FILES` in `pelicanconf.py`).
 - A page can set its own browser/Google title with `Seo_title:` in its Markdown header.
 - Google Search Console: property `kalavanal.com` (Domain), owned by tony@teyome.com.
