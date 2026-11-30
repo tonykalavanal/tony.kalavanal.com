@@ -6,6 +6,43 @@
   <title>{% block title %}{{ SITENAME }}{% endblock %}</title>
   <meta name="description" content="{% block description %}{{ LICENSED_NAME }}, REALTOR® with {{ BROKERAGE }}, serving Halifax, Dartmouth, Bedford and surrounding communities. {{ HEADLINE }}.{% endblock %}">
   <meta name="theme-color" content="#EEF0FF">
+  {% set page_path = (output_file or '')|replace('index.html', '') %}
+  {% if SITEURL %}
+  <link rel="canonical" href="{{ SITEURL }}/{{ page_path }}">
+  {% endif %}
+  {# Link previews when the site is shared (Facebook, LinkedIn, WhatsApp, iMessage, X) #}
+  <meta property="og:site_name" content="{{ SITENAME }}">
+  <meta property="og:title" content="{{ self.title()|striptags|trim|e }}">
+  <meta property="og:description" content="{{ self.description()|striptags|trim|e }}">
+  <meta property="og:type" content="{{ 'article' if article else 'website' }}">
+  <meta property="og:locale" content="en_CA">
+  {% if SITEURL %}
+  <meta property="og:url" content="{{ SITEURL }}/{{ page_path }}">
+  <meta property="og:image" content="{{ SITEURL }}/{{ article.image if article and article.image and article.image.endswith('.png') else SOCIAL_IMAGE }}">
+  {% endif %}
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tony Jose, REALTOR® with RE/MAX Nova, in front of an illustration of Halifax">
+  <meta name="twitter:card" content="summary_large_image">
+  {% if output_file == 'index.html' and SITEURL %}
+  {# Tells Google who Tony is as a realtor: name, brokerage, areas served #}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "RealEstateAgent",
+    "name": {{ (LICENSED_NAME ~ ", REALTOR®")|tojson }},
+    "alternateName": {{ SITENAME|tojson }},
+    "url": "{{ SITEURL }}/",
+    "image": "{{ SITEURL }}/{{ HEADSHOT }}",
+    "email": "{{ CONTACT_EMAIL }}",
+    "description": {{ (HEADLINE ~ ". " ~ SUBLINE)|tojson }},
+    "parentOrganization": {"@type": "RealEstateAgent", "name": {{ BROKERAGE|tojson }}},
+    "address": {"@type": "PostalAddress", "addressLocality": "Halifax", "addressRegion": "NS", "addressCountry": "CA"},
+    "areaServed": [{% for a in SERVICE_AREAS %}{"@type": "Place", "name": {{ (a ~ ", Nova Scotia")|tojson }}}{% if not loop.last %}, {% endif %}{% endfor %}],
+    "sameAs": [{% for u in SAME_AS %}"{{ u }}"{% if not loop.last %}, {% endif %}{% endfor %}]
+  }
+  </script>
+  {% endif %}
   <link rel="stylesheet" href="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/css/style.css">
   {% if FEED_ALL_ATOM %}
   <link href="{{ FEED_DOMAIN }}/{{ FEED_ALL_ATOM }}" type="application/atom+xml" rel="alternate" title="{{ SITENAME }} blog">

@@ -1,2 +1,3 @@
 pelican[markdown]==4.12.0
+pelican-sitemap==1.2.2
 pytest>=8

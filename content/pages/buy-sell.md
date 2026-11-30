@@ -1,5 +1,6 @@
 Title: Buying and selling
 Slug: buy-sell
+Seo_title: Buying or selling a home in Halifax | Tony Jose, REALTOR®, RE/MAX Nova
 Intro: Clear advice, steady communication, and no pressure, from first question to closing day.
 Summary: How Tony Jose, REALTOR® with RE/MAX Nova, helps buyers and sellers in the Halifax area.
 

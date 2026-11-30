@@ -15,7 +15,8 @@ Plan and decisions: the "Personal Website Plan — tony.kalavanal.com" doc in th
 - No mention of faith anywhere on the site (a test checks this).
 - Don't recreate RE/MAX's red-over-white-over-blue bar as decoration.
 - Colour palette: Teyome dawn (see `themes/dawn/static/css/style.css`).
-- Listings via BoldTrail embeds and links; no WordPress.
+- Listings: our own hero search bar and area cards send people to BoldTrail search results (tonyjose.remax-ns.ca); no iframes, no WordPress.
+- SEO: sitemap.xml (pelican-sitemap), robots.txt, canonical + Open Graph tags, RealEstateAgent schema on the homepage. Keep these when changing base.html.
 - Contact: email, LinkedIn, GitHub only.
 - Say "Software Engineer", never "DevOps Engineer". Homebase is a "tool" (web dashboard, app and more), never "an app". Tests check both.
 - Pictures are hand-drawn SVG illustrations in the Teyome dawn palette, not stock photos.

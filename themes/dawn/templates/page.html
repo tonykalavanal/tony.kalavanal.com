@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}{{ page.title }} | {{ SITENAME }}{% endblock %}
+{% block title %}{{ page.seo_title or (page.title ~ " | " ~ SITENAME) }}{% endblock %}
 {% block description %}{{ page.summary|striptags|truncate(155) if page.summary else super() }}{% endblock %}
 
 {% block content %}

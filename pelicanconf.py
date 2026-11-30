@@ -107,8 +107,25 @@ DEFAULT_PAGINATION = False
 SUMMARY_MAX_LENGTH = 40
 
 # --- Static files -------------------------------------------------------------
-STATIC_PATHS = ["images", "extra/CNAME"]
-EXTRA_PATH_METADATA = {"extra/CNAME": {"path": "CNAME"}}
+STATIC_PATHS = ["images", "extra/CNAME", "extra/robots.txt"]
+EXTRA_PATH_METADATA = {
+    "extra/CNAME": {"path": "CNAME"},
+    "extra/robots.txt": {"path": "robots.txt"},
+}
+
+# --- Search engines -----------------------------------------------------------
+# sitemap.xml lists every page and post so Google can find them.
+# robots.txt (content/extra/robots.txt) points search engines at it.
+PLUGINS = ["pelican.plugins.sitemap"]
+SITEMAP = {
+    "format": "xml",
+    "priorities": {"indexes": 1.0, "pages": 0.8, "articles": 0.6},
+    "changefreqs": {"indexes": "weekly", "pages": "monthly", "articles": "monthly"},
+}
+
+# Link previews (Open Graph) and Google's business details (schema.org)
+SOCIAL_IMAGE = "images/social-card.png"  # 1200x630, shown when the site is shared
+SAME_AS = [LINKEDIN_URL, GITHUB_URL, BOLDTRAIL_SITE]
 
 # No feeds while developing
 FEED_ALL_ATOM = None

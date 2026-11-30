@@ -1,5 +1,6 @@
 Title: Homes for sale
 Slug: listings
+Seo_title: Homes for sale in Halifax, Dartmouth and Bedford | Tony Jose, REALTOR®
 Template: listings
 Intro: Search current MLS® listings across Halifax, Dartmouth, Bedford and surrounding communities.
 Summary: Search homes for sale in Halifax, Dartmouth, Bedford and surrounding communities with Tony Jose, REALTOR® with RE/MAX Nova.
