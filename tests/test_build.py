@@ -51,6 +51,7 @@ def read(site, path):
         "contact/index.html",
         "blog/index.html",
         "blog/be-on-your-leads-phone/index.html",
+        "blog/no-ai-can-take-our-relationships/index.html",
         "blog/category/homebase/index.html",
     ],
 )
@@ -252,3 +253,47 @@ def test_homepage_has_github_card(site):
     assert "images/github-code.svg" in card
     assert "github.com/tonykalavanal" in card
     assert (site / "images" / "github-code.svg").exists()
+
+
+# Homebase wording (The Homebase Philosophy and Positioning & Messaging, Dec 5, 2026).
+# Lines Homebase retired; none of them should appear anywhere on the site.
+RETIRED_LINES = ["close more deals", "closes more deals", "warm leads instantly",
+                 "follow-up happens automatically", "without lifting a finger",
+                 "join in seconds", "guaranteed impressions", "revolutionize your events",
+                 "hand-picked", "curated", "your own app"]
+WALKTHROUGH = "https://calendar.app.google/eBLD671Gn5VEMa75A"
+
+
+def test_homebase_described_as_relationship_tool(site):
+    page = read(site, "homebase/index.html")
+    assert "Your next listing is someone you already know." in page
+    assert "relationship tool for realtors" in page
+    assert WALKTHROUGH in page
+    assert "relationship tool for realtors" in read(site, "index.html")
+    assert "relationship tool for realtors" in read(site, "about/index.html")
+
+
+def test_philosophy_post_links_to_walkthrough(site):
+    post = read(site, "blog/no-ai-can-take-our-relationships/index.html")
+    assert "No AI can take our relationships" in post
+    assert WALKTHROUGH in post
+    assert "images/blog/kitchen-table.svg" in post
+
+
+def test_no_retired_homebase_lines(site):
+    for page in site.rglob("*.html"):
+        text = page.read_text(encoding="utf-8").lower()
+        for line in RETIRED_LINES:
+            assert line not in text, f"retired line {line!r} in {page.relative_to(site)}"
+
+
+def test_realtor_pages_end_with_homebase_band(site):
+    # Homebase posts and the Homebase page are for realtors: they end with the
+    # walkthrough band, not the buy-or-sell band meant for home buyers.
+    for path in ["homebase/index.html", "blog/no-ai-can-take-our-relationships/index.html",
+                 "blog/be-on-your-leads-phone/index.html"]:
+        html = read(site, path)
+        assert "Book a 15-minute walkthrough" in html and WALKTHROUGH in html, path
+        assert "Thinking of buying or selling?" not in html, path
+    for path in ["index.html", "about/index.html", "buy-sell/index.html", "listings/index.html"]:
+        assert "Thinking of buying or selling?" in read(site, path), path
