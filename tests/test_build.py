@@ -309,3 +309,26 @@ def test_realtor_pages_end_with_homebase_band(site):
         assert "Thinking of buying or selling?" not in html, path
     for path in ["index.html", "about/index.html", "buy-sell/index.html", "listings/index.html"]:
         assert "Thinking of buying or selling?" in read(site, path), path
+
+
+def test_no_green_in_theme(site):
+    # Green belongs to the Homebase logo only (.brand-homebase, #138D68). Any other
+    # green-hued colour in the theme fails, so a stray green can't creep back in.
+    import colorsys
+    import re
+    css = (site / "theme" / "css" / "style.css").read_text(encoding="utf-8")
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)  # drop comments
+    for rule in re.findall(r"[^{}]+\{[^}]*\}", css):
+        if rule.strip().startswith(".brand-homebase"):
+            continue
+        for colour in re.findall(r"#([0-9A-Fa-f]{6})\b", rule):
+            r, g, b = (int(colour[i:i + 2], 16) / 255 for i in (0, 2, 4))
+            hue, lightness, saturation = colorsys.rgb_to_hls(r, g, b)
+            assert not (75 <= hue * 360 <= 175 and saturation > 0.2), \
+                f"green #{colour} in: {rule.strip()[:60]}"
+
+
+def test_social_card_is_small(site):
+    # Link previews (LinkedIn, texts) load this image; keep it light.
+    card = site / "images" / "social-card.png"
+    assert card.stat().st_size < 300_000, f"social-card.png is {card.stat().st_size} bytes"
