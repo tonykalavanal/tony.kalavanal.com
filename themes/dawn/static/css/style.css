@@ -227,7 +227,7 @@ p { margin: 0 0 1em; }
 .brand-divider { width: 1px; height: 36px; background: #D8C7B2; }
 .terminal-tile { height: 150px; background: #241A15; padding: 22px; display: flex; flex-direction: column; gap: 2px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.82rem; color: #D9C2A8; }
 .terminal-tile b { color: var(--honey); font-weight: 400; }
-.terminal-tile .ok { color: var(--mint, #9FD3B4); }
+.terminal-tile .ok { color: var(--soft); }  /* latte, not green: green belongs to the Homebase logo only */
 .terminal-tile .done { color: #C9A27E; }
 
 /* Blog cards with images */
