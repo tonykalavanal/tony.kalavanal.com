@@ -1,8 +1,12 @@
 """Build the site with the production settings and check the important pages.
 
 Run with:  pytest -q
+
+Files are always read as UTF-8 (encoding="utf-8"), so the tests give the same
+result on Windows, macOS and Linux.
 """
 
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -19,7 +23,11 @@ def site(tmp_path_factory):
         [sys.executable, "-m", "pelican", "content", "-s", "publishconf.py", "-o", str(out)],
         cwd=ROOT,
         capture_output=True,
-        text=True,
+        # Read Pelican's output as UTF-8 on every OS. Windows would otherwise
+        # use its legacy code page and misread characters like "®".
+        encoding="utf-8",
+        errors="replace",
+        env={**os.environ, "PYTHONIOENCODING": "utf-8"},
     )
     assert result.returncode == 0, result.stdout + result.stderr
     assert "ERROR" not in result.stdout + result.stderr, result.stdout + result.stderr
@@ -154,33 +162,33 @@ def test_teyome_title_is_co_founder(site):
 # --- Search engines and link previews -----------------------------------------
 
 def test_sitemap_lists_every_page(site):
-    sitemap = (site / "sitemap.xml").read_text()
+    sitemap = (site / "sitemap.xml").read_text(encoding="utf-8")
     for path in ["", "about/", "listings/", "buy-sell/", "contact/", "homebase/", "blog/"]:
         assert f"<loc>https://tony.kalavanal.com/{path}</loc>" in sitemap
     assert "be-on-your-leads-phone" in sitemap  # blog posts too
 
 
 def test_robots_points_to_sitemap(site):
-    robots = (site / "robots.txt").read_text()
+    robots = (site / "robots.txt").read_text(encoding="utf-8")
     assert "Sitemap: https://tony.kalavanal.com/sitemap.xml" in robots
     assert "Disallow: /" not in robots
 
 
 def test_canonical_and_link_preview_tags(site):
-    about = (site / "about" / "index.html").read_text()
+    about = (site / "about" / "index.html").read_text(encoding="utf-8")
     assert '<link rel="canonical" href="https://tony.kalavanal.com/about/">' in about
     assert '<meta property="og:url" content="https://tony.kalavanal.com/about/">' in about
     assert 'og:image" content="https://tony.kalavanal.com/images/social-card.png"' in about
     assert '<meta property="og:title" content="About | Tony Jose Kalavanal">' in about
-    home = (site / "index.html").read_text()
+    home = (site / "index.html").read_text(encoding="utf-8")
     assert '<link rel="canonical" href="https://tony.kalavanal.com/">' in home
     assert (site / "images" / "social-card.png").exists()
 
 
 def test_homepage_title_names_licence_and_brokerage(site):
-    home = (site / "index.html").read_text()
+    home = (site / "index.html").read_text(encoding="utf-8")
     assert "<title>Tony Jose, REALTOR® in Halifax | RE/MAX Nova | Tony Jose Kalavanal</title>" in home
-    listings = (site / "listings" / "index.html").read_text()
+    listings = (site / "listings" / "index.html").read_text(encoding="utf-8")
     assert "<title>Homes for sale in Halifax, Dartmouth and Bedford | Tony Jose, REALTOR®</title>" in listings
 
 
@@ -188,7 +196,7 @@ def test_homepage_structured_data_is_valid(site):
     import json
     import re
 
-    home = (site / "index.html").read_text()
+    home = (site / "index.html").read_text(encoding="utf-8")
     block = re.search(r'<script type="application/ld\+json">(.*?)</script>', home, re.S)
     assert block, "homepage needs schema.org data"
     data = json.loads(block.group(1))
@@ -197,7 +205,7 @@ def test_homepage_structured_data_is_valid(site):
     assert data["parentOrganization"]["name"] == "RE/MAX Nova"
     assert len(data["areaServed"]) == 9
     # only the homepage carries it
-    assert "application/ld+json" not in (site / "about" / "index.html").read_text()
+    assert "application/ld+json" not in (site / "about" / "index.html").read_text(encoding="utf-8")
 
 
 def test_favicon_files_and_tags(site):
@@ -205,12 +213,12 @@ def test_favicon_files_and_tags(site):
                  "icon-192.png", "icon-512.png", "site.webmanifest"]:
         assert (site / name).exists(), name
     import json
-    manifest = json.loads((site / "site.webmanifest").read_text())
+    manifest = json.loads((site / "site.webmanifest").read_text(encoding="utf-8"))
     assert {i["sizes"] for i in manifest["icons"]} == {"192x192", "512x512"}
-    svg = (site / "favicon.svg").read_text()
+    svg = (site / "favicon.svg").read_text(encoding="utf-8")
     assert "<text" not in svg  # letters are paths, so no font is needed
     for page in ["index.html", "about/index.html", "blog/be-on-your-leads-phone/index.html"]:
-        html = (site / page).read_text()
+        html = (site / page).read_text(encoding="utf-8")
         assert '<link rel="icon" href="https://tony.kalavanal.com/favicon.ico"' in html
         assert 'href="https://tony.kalavanal.com/favicon.svg" type="image/svg+xml"' in html
         assert '<link rel="apple-touch-icon" href="https://tony.kalavanal.com/apple-touch-icon.png">' in html
@@ -224,7 +232,7 @@ OLD_PALETTE = ["#26304A", "#5B6582", "#FBFBFF", "#EEF0FF", "#F1EEFF", "#8FA6FF",
 
 
 def test_espresso_and_honey_palette(site):
-    css = (site / "theme" / "css" / "style.css").read_text()
+    css = (site / "theme" / "css" / "style.css").read_text(encoding="utf-8")
     for colour in ["#3B2A22", "#A07A5E", "#EFE2D3", "#E9B44C", "#FBF6EF"]:
         assert colour in css, f"palette colour missing from the theme: {colour}"
     files = [site / "theme" / "css" / "style.css", site / "favicon.svg",
