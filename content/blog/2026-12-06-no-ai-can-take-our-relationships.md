@@ -27,7 +27,7 @@ That isn't anyone's fault. The tools we were given were built to track leads, no
 
 ## What AI can't do
 
-AI can write a listing description in seconds. It can answer "what are homes going for in Bedford?" at 2 AM. That's useful, and I use AI every day; I build software for a living.
+AI can write a listing description in seconds. It can answer "what are homes going for in Bedford?" at 2 AM. That's useful, and I use AI every day to build Homebase.
 
 But a relationship is not a lead. AI can't sit at a client's kitchen table. It can't remember their kids' names, or think of them when the house next door goes up for sale. It can't be the person they call when their parents decide it's time to downsize.
 
