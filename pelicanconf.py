@@ -32,6 +32,8 @@ LINKEDIN_URL = "https://www.linkedin.com/in/tonykalavanal/"
 GITHUB_URL = "https://github.com/tonykalavanal"
 TEYOME_URL = "https://teyome.com"
 HOMEBASE_URL = "https://homebaseplatform.com"
+# Homebase 15-minute walkthrough calendar (same link as every booking button on homebaseplatform.com)
+HOMEBASE_WALKTHROUGH_URL = "https://calendar.app.google/eBLD671Gn5VEMa75A"
 
 # BoldTrail (RE/MAX MAXTech) website and embeds
 BOLDTRAIL_SITE = "https://tonyjose.remax-ns.ca"
