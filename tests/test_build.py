@@ -309,3 +309,16 @@ def test_realtor_pages_end_with_homebase_band(site):
         assert "Thinking of buying or selling?" not in html, path
     for path in ["index.html", "about/index.html", "buy-sell/index.html", "listings/index.html"]:
         assert "Thinking of buying or selling?" in read(site, path), path
+
+
+def test_no_green_in_theme(site):
+    # Green belongs to the Homebase logo tile only (#138D68); the theme itself has none.
+    css = (site / "theme" / "css" / "style.css").read_text(encoding="utf-8").upper()
+    assert "#9FD3B4" not in css and "--MINT" not in css
+    assert css.count("#138D68") == 1
+
+
+def test_social_card_is_small(site):
+    # Link previews (LinkedIn, texts) load this image; keep it light.
+    card = site / "images" / "social-card.png"
+    assert card.stat().st_size < 300_000, f"social-card.png is {card.stat().st_size} bytes"
