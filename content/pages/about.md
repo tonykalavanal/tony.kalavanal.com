@@ -3,7 +3,7 @@ Slug: about
 Intro: Realtor, software engineer, and co-founder of Teyome.
 Summary: About Tony Jose Kalavanal, REALTOR® with RE/MAX Nova in Halifax, software engineer, and co-founder of Teyome.
 
-Tony Jose Kalavanal is a REALTOR® with RE/MAX Nova (licensed as Tony Jose), helping people buy and sell homes across the Halifax area. Before real estate, he spent about four years as a software engineer at Global Relay, after starting his career in Halifax at Splunk. He is also the co-founder of [Teyome](https://teyome.com), a Halifax software company, where he builds [Homebase](https://homebaseplatform.com), a tool that helps real estate agents stay connected with their clients.
+Tony Jose Kalavanal is a REALTOR® with RE/MAX Nova (licensed as Tony Jose), helping people buy and sell homes across the Halifax area. Before real estate, he spent about four years as a software engineer at Global Relay, after starting his career in Halifax at Splunk. He is also the co-founder of [Teyome](https://teyome.com), a Halifax software company, where he builds [Homebase](https://homebaseplatform.com), a relationship tool for realtors.
 
 ## How I work
 
