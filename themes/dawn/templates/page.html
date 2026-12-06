@@ -14,5 +14,5 @@
     {{ page.content }}
   </div>
 </section>
-{% if page.contact_band != "no" %}{% include "partials/contact_band.html" %}{% endif %}
+{% if page.slug == "homebase" %}{% include "partials/homebase_band.html" %}{% elif page.contact_band != "no" %}{% include "partials/contact_band.html" %}{% endif %}
 {% endblock %}

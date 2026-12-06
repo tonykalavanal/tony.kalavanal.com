@@ -18,5 +18,5 @@
     </div>
   </div>
 </article>
-{% include "partials/contact_band.html" %}
+{% if article.category == "Homebase" %}{% include "partials/homebase_band.html" %}{% else %}{% include "partials/contact_band.html" %}{% endif %}
 {% endblock %}

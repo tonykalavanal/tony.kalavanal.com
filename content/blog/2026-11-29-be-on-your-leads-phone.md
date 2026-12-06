@@ -19,17 +19,17 @@ The problem isn't effort. It's **presence**. Leads don't forget you because they
 
 ## What staying present looks like
 
-That gap is why we built [Homebase](https://homebaseplatform.com) at Teyome. Homebase is a tool that gives a realtor their own branded community, with an app their leads keep on their phones. When you post a new listing, a market update or an event, it goes straight to the people you've actually met. There's no algorithm deciding who sees it, and no competing agents beside you.
+That gap is why we built [Homebase](https://homebaseplatform.com) at Teyome. Homebase is a relationship tool for realtors: your branded community in the Homebase app, on the phones of the people you've met. When you post a new listing, a market update or an event, it goes straight to the people you've actually met. There's no algorithm deciding who sees it, and no competing agents beside you.
 
 A few things I've learned as a REALTOR® and as the person building it:
 
-1. **Give before you ask.** Curated listings and honest market notes build trust faster than "Are you ready to buy?"
+1. **Give before you ask.** Homes that fit what they told you and honest market notes build trust faster than "Are you ready to buy?"
 2. **Events are the best front door.** An open house or neighbourhood meetup with an RSVP link turns every guest into a community member who keeps hearing from you afterwards.
 3. **Steady beats loud.** About one useful post a week keeps you top of mind without feeling like spam.
 4. **Let leads raise their hand.** When someone taps "I'm interested" on a listing you shared, that's a warm conversation, not a cold follow-up.
 
 ## The takeaway
 
-You don't need to chase leads harder. You need to be the agent who is quietly, usefully present until they're ready. That's what closes more deals.
+You don't need to chase leads harder. You need to be the agent who is quietly, usefully present until they're ready. Your next listing is someone you already know.
 
-*Curious how it works? See [homebaseplatform.com](https://homebaseplatform.com) or book a 15-minute walkthrough.*
+*Curious how it works? See [homebaseplatform.com](https://homebaseplatform.com) or [book a 15-minute walkthrough](https://calendar.app.google/eBLD671Gn5VEMa75A).*
