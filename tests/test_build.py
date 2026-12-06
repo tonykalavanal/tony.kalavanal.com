@@ -242,3 +242,13 @@ def test_espresso_and_honey_palette(site):
         text = file.read_text(encoding="utf-8").upper()
         for colour in OLD_PALETTE:
             assert colour not in text, f"old palette colour {colour} in {file.name}"
+
+
+def test_homepage_has_github_card(site):
+    html = read(site, "index.html")
+    assert 'class="cards two-by-two"' in html
+    card = html.split('class="card photo-card link-card github-card"', 1)[1].split("</a>", 1)[0]
+    assert 'href="https://github.com/tonykalavanal"' in card
+    assert "images/github-code.svg" in card
+    assert "github.com/tonykalavanal" in card
+    assert (site / "images" / "github-code.svg").exists()
