@@ -30,7 +30,7 @@ I wrote more about it in [No AI can take our relationships]({filename}/blog/2026
 - One list of everyone: who's on the app, who's still invited, and what they're interested in
 - Fresh Finds: new listings and price drops that fit each person wait for your OK, then arrive on their phone as a message from you. They tap "I'm interested" and you see it.
 
-MLS® listings and Fresh Finds come with the Community and Network plans.
+Events, MLS® listings and Fresh Finds come with the Community and Network plans.
 
 ## See it for yourself
 
