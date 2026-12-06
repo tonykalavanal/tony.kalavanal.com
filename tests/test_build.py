@@ -280,6 +280,18 @@ def test_philosophy_post_links_to_walkthrough(site):
     assert "images/blog/kitchen-table.svg" in post
 
 
+def test_walkthrough_links_match_setting(site):
+    # The link is typed into Markdown pages (they can't read settings), so check
+    # every Google Calendar booking link on the site is the one in pelicanconf.py.
+    import re
+    sys.path.insert(0, str(ROOT))
+    import pelicanconf
+    assert pelicanconf.HOMEBASE_WALKTHROUGH_URL == WALKTHROUGH
+    for page in site.rglob("*.html"):
+        for link in re.findall(r"https://calendar\.app\.google/[A-Za-z0-9]+", page.read_text(encoding="utf-8")):
+            assert link == WALKTHROUGH, f"{page.relative_to(site)} links to {link}"
+
+
 def test_no_retired_homebase_lines(site):
     for page in site.rglob("*.html"):
         text = page.read_text(encoding="utf-8").lower()
