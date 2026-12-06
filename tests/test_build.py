@@ -214,3 +214,23 @@ def test_favicon_files_and_tags(site):
         assert '<link rel="icon" href="https://tony.kalavanal.com/favicon.ico"' in html
         assert 'href="https://tony.kalavanal.com/favicon.svg" type="image/svg+xml"' in html
         assert '<link rel="apple-touch-icon" href="https://tony.kalavanal.com/apple-touch-icon.png">' in html
+
+
+# Old "Teyome dawn" palette (periwinkle, lilac, butter, navy ink). The site moved
+# to Espresso & Honey on Dec 6, 2026; none of these should come back.
+OLD_PALETTE = ["#26304A", "#5B6582", "#FBFBFF", "#EEF0FF", "#F1EEFF", "#8FA6FF",
+               "#7D96FB", "#101A4A", "#C7B8FF", "#FFDB7D", "#3B4FB8", "#5B6FD6",
+               "#A9B9FF", "#C9D4FF", "#B5C4FF", "#DDE5FF", "#E6E1F7"]
+
+
+def test_espresso_and_honey_palette(site):
+    css = (site / "theme" / "css" / "style.css").read_text()
+    for colour in ["#3B2A22", "#A07A5E", "#EFE2D3", "#E9B44C", "#FBF6EF"]:
+        assert colour in css, f"palette colour missing from the theme: {colour}"
+    files = [site / "theme" / "css" / "style.css", site / "favicon.svg",
+             site / "site.webmanifest", site / "index.html"]
+    files += list((site / "images").rglob("*.svg"))
+    for file in files:
+        text = file.read_text(encoding="utf-8").upper()
+        for colour in OLD_PALETTE:
+            assert colour not in text, f"old palette colour {colour} in {file.name}"
