@@ -125,6 +125,13 @@ p { margin: 0 0 1em; }
 .section-soft { background: var(--soft); }
 .cards { display: grid; gap: 18px; }
 .cards.three { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+/* Homepage "I build software, too": four cards in a 2 x 2 grid, one column on phones.
+   Every card's picture is the same height so the rows line up. */
+.cards.two-by-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cards.two-by-two .brand-tile, .cards.two-by-two .terminal-tile { height: 200px; }
+.cards.two-by-two .photo-card > img { aspect-ratio: auto; height: 200px; object-position: center 35%; }
+.cards.two-by-two .github-card > img { object-fit: contain; background: #4A3830; }
+@media (max-width: 760px) { .cards.two-by-two { grid-template-columns: 1fr; } }
 .card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
 .card p:last-child { margin-bottom: 0; }
 .link-card { color: inherit; text-decoration: none; transition: border-color .15s; }
