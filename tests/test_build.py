@@ -332,3 +332,32 @@ def test_social_card_is_small(site):
     # Link previews (LinkedIn, texts) load this image; keep it light.
     card = site / "images" / "social-card.png"
     assert card.stat().st_size < 300_000, f"social-card.png is {card.stat().st_size} bytes"
+
+
+# --- Business card QR code: /join/ --------------------------------------------
+
+def test_join_forwards_to_homebase_community(site):
+    # The business card QR code points at tony.kalavanal.com/join/, so this page
+    # must forward to the community link set in pelicanconf.py.
+    sys.path.insert(0, str(ROOT))
+    import pelicanconf
+    target = pelicanconf.HOMEBASE_COMMUNITY_URL
+    assert target.startswith("https://homebase.onelink.me/") and "EB4V" in target
+    page = read(site, "join/index.html")
+    import html
+    import json
+    import re
+    # In HTML attributes the link is escaped ("&" becomes "&amp;"); browsers read it back as the link.
+    refresh = re.search(r'<meta http-equiv="refresh" content="0; url=([^"]*)">', page)
+    assert refresh and html.unescape(refresh.group(1)) == target
+    link = re.search(r'<a href="([^"]*)">Tap here if nothing happens</a>', page)
+    assert link and html.unescape(link.group(1)) == target
+    script = re.search(r'window\.location\.replace\(("(?:[^"\\]|\\.)*")\);', page)
+    assert script and json.loads(script.group(1)) == target  # "&" is written \u0026 in the script
+    assert "EB4V" in page
+    assert '<meta name="robots" content="noindex, nofollow">' in page
+
+
+def test_join_is_not_in_sitemap(site):
+    sitemap = (site / "sitemap.xml").read_text(encoding="utf-8")
+    assert "/join/" not in sitemap
