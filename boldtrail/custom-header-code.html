@@ -1,0 +1,103 @@
+<!-- Espresso & Honey look for tonyjose.remax-ns.ca, matching tony.kalavanal.com.
+     Source of truth: boldtrail/custom-header-code.html in the tony.kalavanal.com repo.
+     Lives in BoldTrail: Web & IDX > Website Settings > General > Custom Header Code. -->
+<style>
+:root {
+  --tk-ink: #3B2A22; --tk-muted: #6E5A4E; --tk-bg: #FBF6EF; --tk-header: #F3E9DC;
+  --tk-soft: #EFE2D3; --tk-clay: #A07A5E; --tk-honey: #E9B44C; --tk-honey-deep: #D9A13A;
+  --tk-link: #8A5A3B; --tk-line: rgba(59, 42, 34, 0.12);
+  --primary-brand-color: #E9B44C; /* colour BoldTrail's photo "Restyle" button reads */
+  --tk-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Type and page */
+body, h1, h2, h3, h4, h5, h6, p, a, li, span, label, input, select, button, .btn, dl, dt, dd {
+  font-family: var(--tk-font) !important;
+}
+.fa, [class^="fa-"], [class*=" fa-"] { font-family: FontAwesome !important; }
+.material-icons { font-family: "Material Icons" !important; }
+body, .page-wrapper, .main-wrapper { background: var(--tk-bg) !important; color: var(--tk-ink); }
+
+/* Header: stays white because the RE/MAX Nova logo is a JPG on white;
+   a honey rule underneath ties it to tony.kalavanal.com */
+#header, .header, .navbar { background: #fff !important; }
+#header .container { background: transparent !important; }
+#header { border-bottom: 3px solid var(--tk-honey) !important; }
+#header a, #header a span, #header .nav-link { color: var(--tk-ink) !important; }
+#header a:hover { color: var(--tk-link) !important; }
+
+/* Links */
+a, .primary-color, .text-primary { color: var(--tk-link) !important; }
+.listing-box a, .listing-box-content, .listing-box-content * { color: var(--tk-ink) !important; }
+
+/* Results band ("483 Results"): espresso with cream text */
+.content-title, .bg-primary, .primary-bg { background: var(--tk-ink) !important; }
+.content-title, .content-title-inner { background-image: none !important; }
+.content-title, .content-title * { color: var(--tk-bg) !important; }
+.content-title .btn, .content-title a.btn, .content-title button {
+  background: transparent !important; border: 1px solid var(--tk-bg) !important;
+  color: var(--tk-bg) !important; border-radius: 10px;
+}
+.content-title .btn:hover, .content-title button:hover { background: var(--tk-honey) !important; border-color: var(--tk-honey) !important; }
+.content-title .btn:hover *, .content-title button:hover, .content-title button:hover * { color: var(--tk-ink) !important; }
+
+/* Buttons: honey, like our "Search homes" button */
+.btn-primary, .btn-primary:focus, button.btn-primary, a.btn-primary,
+.page-item.active .page-link, .page-link.active {
+  background: var(--tk-honey) !important; border-color: var(--tk-honey) !important;
+  color: var(--tk-ink) !important; border-radius: 10px; font-weight: 650;
+}
+.btn-primary:hover, .btn-primary:active { background: var(--tk-honey-deep) !important; border-color: var(--tk-honey-deep) !important; }
+.page-link { color: var(--tk-ink) !important; background: #fff !important; border-color: var(--tk-line) !important; }
+.btn-default, .btn-secondary, .btn-outline-primary { border-color: var(--tk-clay) !important; color: var(--tk-ink) !important; border-radius: 10px; }
+
+/* Save-listing heart and filter bar */
+a.saveListing { background: var(--tk-ink) !important; color: var(--tk-honey) !important; }
+#search-actions, .filter-bar, .search-filters, .listing-filters { background: var(--tk-soft) !important; }
+
+/* Property-type picker in More Filters */
+.imagecheck-group.checked label, .imagecheck-group.checked .imagecheck-text { color: var(--tk-link) !important; }
+.listing-box-image-links a { background: var(--tk-ink) !important; color: var(--tk-honey) !important; }
+
+/* Listing page: action panel (Save, Ask agent a question, Request Showing...) */
+.nav-style-primary .nav-item { background: var(--tk-ink) !important; border-color: rgba(251, 246, 239, 0.12) !important; }
+.nav-style-primary .nav-item a, .nav-style-primary .nav-item a * { color: var(--tk-bg) !important; }
+.nav-style-primary .nav-item a:hover, .nav-style-primary .nav-item a:hover * { background: var(--tk-honey) !important; color: var(--tk-ink) !important; }
+.roomvo-standalone-visualizer-button { color: var(--tk-ink) !important; }
+.avg-bargraph-inset, .avg-bargraph-inset span { background: var(--tk-honey) !important; }
+
+/* Price strip on every listing card (search results and "similar listings") */
+.listing-box-title, .listing-box-image-label { background: var(--tk-ink) !important; }
+.listing-box-title, .listing-box-title *, .listing-box-image-label, .listing-box-image-label * { color: var(--tk-bg) !important; }
+
+/* Homepage */
+.information-bar { background: var(--tk-honey) !important; }
+.information-bar, .information-bar * { color: var(--tk-ink) !important; }
+.kv-featured-areas-widget { background: var(--tk-soft) !important; }
+a.kv-featured-area, a.kv-featured-area h3 { color: #fff !important; }
+ul.sub-menu { background: #fff !important; }
+
+/* Listing cards: soft corners like our cards */
+.listing-box, .card { border-radius: 14px !important; overflow: hidden; border: 1px solid var(--tk-line) !important; box-shadow: 0 2px 10px rgba(59, 42, 34, 0.06) !important; }
+
+/* Form focus */
+input:focus, select:focus, textarea:focus { border-color: var(--tk-honey) !important; box-shadow: 0 0 0 3px rgba(233, 180, 76, 0.35) !important; outline: none; }
+#tk-home-link { white-space: nowrap; }
+</style>
+<!-- Adds a "← tony.kalavanal.com" link before SEARCH in the menu -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  if (document.getElementById('tk-home-link')) return;
+  var links = [].slice.call(document.querySelectorAll('#header a, header a'));
+  var search = links.filter(function (x) { return x.textContent.trim().toUpperCase() === 'SEARCH'; })[0];
+  if (!search) return;
+  var link = document.createElement('a');
+  link.id = 'tk-home-link';
+  link.href = 'https://tony.kalavanal.com/';
+  link.textContent = '\u2190 tony.kalavanal.com';
+  link.className = search.className;
+  var li = search.closest('li');
+  if (li) { var item = li.cloneNode(false); item.appendChild(link); li.parentNode.insertBefore(item, li); }
+  else { search.parentNode.insertBefore(link, search); }
+});
+</script>
