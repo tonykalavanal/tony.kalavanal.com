@@ -86,7 +86,7 @@ def test_search_anywhere_sends_no_area_label(site):
     # So "Anywhere" must send neither the area nor the label.
     for page in ["index.html", "listings/index.html"]:
         html = read(site, page)
-        assert '<option value="">Anywhere in Nova Scotia</option>' in html
+        assert '<option value="">Anywhere</option>' in html
         assert "Halifax region" not in html
         assert "All areas I serve" not in html
         assert "display.disabled = true;" in html
