@@ -63,6 +63,8 @@ Listings come from BoldTrail (RE/MAX MAXTech) on tonyjose.remax-ns.ca. The site 
 
 Each area's `<code>` is in `AREAS` in `pelicanconf.py` (taken from the Featured Areas links on the BoldTrail site).
 
+Send `display` only together with `pak`. With an area, `display` is just the results label; without one, BoldTrail treats it as a place to search for (`display=Halifax region` alone returned 1 listing). BoldTrail also can't search several areas at once, so the search bar's "Anywhere" option sends neither and searches every listing BoldTrail has.
+
 ## Illustrations
 
 All pictures are hand-drawn SVGs in the Espresso & Honey palette: `content/images/halifax-hero.svg`, `content/images/areas/*.svg` (one per area, plus buying/selling/just-curious) and `content/images/blog/*.svg`. A blog post shows one with `Image: images/blog/<file>.svg` in its header.
