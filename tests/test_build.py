@@ -344,12 +344,16 @@ def test_join_forwards_to_homebase_community(site):
     target = pelicanconf.HOMEBASE_COMMUNITY_URL
     assert target.startswith("https://homebase.onelink.me/") and "EB4V" in target
     page = read(site, "join/index.html")
-    assert f'<meta http-equiv="refresh" content="0; url={target}">' in page
+    import html
     import json
     import re
-    script = re.search(r'window\.location\.replace\(("[^"]*")\);', page)
+    # In HTML attributes the link is escaped ("&" becomes "&amp;"); browsers read it back as the link.
+    refresh = re.search(r'<meta http-equiv="refresh" content="0; url=([^"]*)">', page)
+    assert refresh and html.unescape(refresh.group(1)) == target
+    link = re.search(r'<a href="([^"]*)">Tap here if nothing happens</a>', page)
+    assert link and html.unescape(link.group(1)) == target
+    script = re.search(r'window\.location\.replace\(("(?:[^"\\]|\\.)*")\);', page)
     assert script and json.loads(script.group(1)) == target  # "&" is written \u0026 in the script
-    assert f'<a href="{target}">Tap here if nothing happens</a>' in page
     assert "EB4V" in page
     assert '<meta name="robots" content="noindex, nofollow">' in page
 
