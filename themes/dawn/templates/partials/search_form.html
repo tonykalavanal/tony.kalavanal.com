@@ -8,7 +8,7 @@
   <label class="search-field search-where">
     <span>Where</span>
     <select name="pak" data-search-area>
-      <option value="">All areas I serve</option>
+      <option value="">Anywhere</option>
       {% for a in AREAS %}<option value="area:{{ a.pak }}">{{ a.name }}</option>{% endfor %}
     </select>
   </label>
@@ -32,13 +32,17 @@
   </button>
 </form>
 <script>
-  // Small enhancement: label the results page with the chosen area,
-  // and leave out the area filter entirely when "All areas" is chosen.
+  // Small enhancement: label the results page with the chosen area.
+  // With no area chosen, send neither the area nor the label: BoldTrail treats
+  // "display" as a place to search for when no area is given, so a general label
+  // would narrow the results to almost nothing. BoldTrail can't
+  // search several areas at once, so "Anywhere" searches every listing it has.
   document.querySelectorAll('[data-search-form]').forEach(function (form) {
     // If the visitor comes Back to this page, the browser may restore it with
-    // the area dropdown still disabled from the last search: switch it back on.
+    // the area dropdown and label still disabled from the last search: switch them back on.
     window.addEventListener('pageshow', function () {
       form.querySelector('[data-search-area]').disabled = false;
+      form.querySelector('[data-search-display]').disabled = false;
     });
     form.addEventListener('submit', function () {
       var area = form.querySelector('[data-search-area]');
@@ -47,7 +51,7 @@
         display.value = area.options[area.selectedIndex].text;
       } else {
         area.disabled = true;
-        display.value = 'Halifax region';
+        display.disabled = true;
       }
     });
   });
