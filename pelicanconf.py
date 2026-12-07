@@ -101,9 +101,19 @@ AUTHOR_SAVE_AS = ""
 ARCHIVES_SAVE_AS = ""
 
 # index = homepage, blog = list of all posts at /blog/
-DIRECT_TEMPLATES = ["index", "blog"]
+DIRECT_TEMPLATES = ["index", "blog", "join"]
 BLOG_SAVE_AS = "blog/index.html"
 BLOG_URL = "blog/"
+
+# /join/ forwards to Tony's Homebase community. The QR code on his business
+# card points at https://tony.kalavanal.com/join/, so the destination can change
+# here at any time without reprinting cards. Invite code EB4V.
+JOIN_SAVE_AS = "join/index.html"
+HOMEBASE_COMMUNITY_URL = (
+    "https://homebase.onelink.me/R47W/ow1gmjr3?pid=test_source"
+    "&deep_link_value=splash-screen&deep_link_sub1=register"
+    "&deep_link_sub2=EB4V&af_sub1=EB4V"
+)
 
 DEFAULT_PAGINATION = False
 SUMMARY_MAX_LENGTH = 40
@@ -126,6 +136,7 @@ SITEMAP = {
     "format": "xml",
     "priorities": {"indexes": 1.0, "pages": 0.8, "articles": 0.6},
     "changefreqs": {"indexes": "weekly", "pages": "monthly", "articles": "monthly"},
+    "exclude": ["^join/"],  # a redirect, not a page
 }
 
 # Link previews (Open Graph) and Google's business details (schema.org)
