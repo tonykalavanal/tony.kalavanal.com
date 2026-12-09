@@ -121,15 +121,13 @@ p { margin: 0 0 1em; }
   .portrait-card { flex: 0 0 auto; width: 96px; padding: 4px; border-radius: 50%; }
   .portrait-card img { height: 88px; border-radius: 50%; }
   .portrait-card figcaption { display: none; }
-  .search-bar { text-align: left; }
   .search-field, .search-where { flex: 0 0 auto; border-right: 0; border-bottom: 1px solid #EADFD1; padding: 4px 12px; }
-  .hero-roles { font-size: 0.85rem; }
+  .hero-roles { font-size: 0.85rem; margin-bottom: 0.3em; }
   .hero-roles span { white-space: nowrap; }
-  .hero-roles { margin-bottom: 0.3em; }
   .hero h1 { font-size: 1.8rem; margin-bottom: 0.3em; }
   .hero .subline { font-size: 1rem; line-height: 1.5; max-width: 34ch; margin-bottom: 0; }
   /* Search on phones: "Where" on its own row, "Max price" and "Beds" side by side */
-  .search-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 0.9rem; padding: 6px; }
+  .search-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 0.9rem; padding: 6px; text-align: left; }
   .search-bar .search-where, .search-bar .search-button { grid-column: 1 / -1; }
   .search-bar .search-field:nth-of-type(3) { border-left: 1px solid #EADFD1; }
   .search-bar .search-button { margin-top: 6px; }
