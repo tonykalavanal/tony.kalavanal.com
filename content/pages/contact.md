@@ -1,13 +1,17 @@
 Title: Contact
 Slug: contact
-Seo_title: Contact Tony Jose, REALTOR® | RE/MAX Nova, Halifax
+Seo_title: Contact Tony Jose, REALTOR® | REMAX Nova, Halifax
 Intro: Questions about buying, selling, or the Halifax market? I'm happy to help.
-Summary: Contact Tony Jose, REALTOR® with RE/MAX Nova in Halifax.
+Summary: Contact Tony Jose, REALTOR® with REMAX Nova in Halifax.
 Contact_band: no
 
-The best way to reach me is by email. I'll get back to you as soon as I can.
+The quickest way to reach me is a text. Email works too, and I'll get back to you as soon as I can.
 
 <div class="cards three">
+  <a class="card link-card" href="sms:+19024409313">
+    <h3>Text</h3>
+    <p>902-440-9313</p>
+  </a>
   <a class="card link-card" href="mailto:tonyjose@remaxnova.ca">
     <h3>Email</h3>
     <p>tonyjose@remaxnova.ca</p>
@@ -22,4 +26,4 @@ The best way to reach me is by email. I'll get back to you as soon as I can.
   </a>
 </div>
 
-Tony Jose, REALTOR® · RE/MAX Nova · Halifax, Nova Scotia
+Tony Jose, REALTOR® · REMAX Nova · Halifax, Nova Scotia · Office: [902-453-9300](tel:+19024539300)

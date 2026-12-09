@@ -27,7 +27,7 @@
   {% endif %}
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Tony Jose, REALTOR® with RE/MAX Nova, in front of an illustration of Halifax">
+  <meta property="og:image:alt" content="Tony Jose, REALTOR® with REMAX Nova, in front of an illustration of Halifax">
   <meta name="twitter:card" content="summary_large_image">
   {% if output_file == 'index.html' and SITEURL %}
   {# Tells Google who Tony is as a realtor: name, brokerage, areas served #}
@@ -40,6 +40,7 @@
     "url": "{{ SITEURL }}/",
     "image": "{{ SITEURL }}/{{ HEADSHOT }}",
     "email": "{{ CONTACT_EMAIL }}",
+    "telephone": "+1-{{ TEXT_PHONE }}",
     "description": {{ (HEADLINE ~ ". " ~ SUBLINE)|tojson }},
     "parentOrganization": {"@type": "RealEstateAgent", "name": {{ BROKERAGE|tojson }}},
     "address": {"@type": "PostalAddress", "addressLocality": "Halifax", "addressRegion": "NS", "addressCountry": "CA"},
@@ -77,9 +78,12 @@
       <div>
         <p class="footer-name">{{ LICENSED_NAME }}, REALTOR®</p>
         <p>{{ BROKERAGE }} · Halifax, Nova Scotia</p>
-        <p><a href="mailto:{{ CONTACT_EMAIL }}">{{ CONTACT_EMAIL }}</a></p>
+        <p><a class="footer-contact" href="{{ TEXT_PHONE_LINK }}">Text: {{ TEXT_PHONE }}</a></p>
+        <p><a class="footer-contact" href="{{ OFFICE_PHONE_LINK }}">Office: {{ OFFICE_PHONE }}</a></p>
+        <p><a class="footer-contact" href="mailto:{{ CONTACT_EMAIL }}">{{ CONTACT_EMAIL }}</a></p>
       </div>
       <div class="footer-links">
+        <a href="{{ TEXT_PHONE_LINK }}">Text</a>
         <a href="mailto:{{ CONTACT_EMAIL }}">Email</a>
         <a href="{{ LINKEDIN_URL }}" rel="noopener">LinkedIn</a>
         <a href="{{ GITHUB_URL }}" rel="noopener">GitHub</a>
@@ -93,5 +97,13 @@
       <p>© 2026 Tony Jose Kalavanal</p>
     </div>
   </footer>
+
+  {# Phones only: a "Text Tony" bar that stays at the bottom of the screen (hidden on computers in style.css). #}
+  <div class="text-bar">
+    <a class="btn text-bar-button" href="{{ TEXT_PHONE_LINK }}">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg>
+      Text Tony · {{ TEXT_PHONE }}
+    </a>
+  </div>
 </body>
 </html>

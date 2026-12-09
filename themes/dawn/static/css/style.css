@@ -47,7 +47,7 @@ p { margin: 0 0 1em; }
 /* Header */
 .site-header { background: var(--header); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
 .header-inner { display: flex; align-items: center; justify-content: space-between; min-height: 64px; flex-wrap: wrap; }
-.brand { font-weight: 650; font-size: 1.1rem; color: var(--ink); text-decoration: none; }
+.brand { display: inline-block; padding: 9px 0; font-weight: 650; font-size: 1.1rem; color: var(--ink); text-decoration: none; }
 .brand span { color: var(--link); }
 .site-nav { display: flex; gap: 22px; }
 .site-nav a { color: var(--ink); text-decoration: none; font-size: 0.95rem; padding: 4px 0; border-bottom: 2px solid transparent; }
@@ -55,16 +55,23 @@ p { margin: 0 0 1em; }
 .nav-toggle, .nav-toggle-label { display: none; }
 
 @media (max-width: 760px) {
-  .nav-toggle-label { display: block; width: 32px; height: 32px; cursor: pointer; position: relative; }
+  /* Same padding open or closed, so the name and button don't jump when the menu opens */
+  .header-inner { padding-top: 10px; padding-bottom: 10px; min-height: 0; }
+  /* Menu button: 44 x 44 so it's easy to tap; the three lines turn into an X when the menu is open. */
+  .nav-toggle-label { display: block; width: 44px; height: 44px; margin-right: -6px; cursor: pointer; position: relative; }
   .nav-toggle-label span, .nav-toggle-label span::before, .nav-toggle-label span::after {
-    position: absolute; left: 4px; right: 4px; height: 2px; background: var(--ink); content: ""; border-radius: 2px;
+    position: absolute; left: 10px; right: 10px; height: 2px; background: var(--ink); content: ""; border-radius: 2px;
+    transition: transform .2s, background-color .2s;
   }
-  .nav-toggle-label span { top: 15px; }
-  .nav-toggle-label span::before { top: -8px; }
-  .nav-toggle-label span::after { top: 8px; }
-  .nav-toggle { display: block; position: absolute; opacity: 0; width: 32px; height: 32px; right: 20px; top: 16px; cursor: pointer; z-index: 2; }
+  .nav-toggle-label span { top: 21px; }
+  .nav-toggle-label span::before { left: 0; right: 0; top: -8px; }
+  .nav-toggle-label span::after { left: 0; right: 0; top: 8px; }
+  .nav-toggle:checked + .nav-toggle-label span { background: transparent; }
+  .nav-toggle:checked + .nav-toggle-label span::before { transform: translateY(8px) rotate(45deg); }
+  .nav-toggle:checked + .nav-toggle-label span::after { transform: translateY(-8px) rotate(-45deg); }
+  .nav-toggle { display: block; position: absolute; opacity: 0; width: 44px; height: 44px; right: 14px; top: 10px; margin: 0; cursor: pointer; z-index: 2; }
   .site-nav { display: none; width: 100%; flex-direction: column; gap: 0; padding: 8px 0 14px; }
-  .site-nav a { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .site-nav a { padding: 12px 0; border-bottom: 1px solid var(--line); }
   .nav-toggle:checked ~ .site-nav { display: flex; }
 }
 
@@ -101,22 +108,32 @@ p { margin: 0 0 1em; }
 .search-bar { display: flex; flex-wrap: wrap; gap: 8px; background: var(--white); border-radius: 18px; padding: 10px; margin-top: 1.4rem; }
 .search-field { flex: 1 1 110px; display: flex; flex-direction: column; padding: 6px 14px; border-right: 1px solid #EADFD1; min-width: 0; }
 .search-where { flex: 1.6 1 170px; }
-.search-field span { font-size: 0.78rem; font-weight: 600; color: var(--muted); }
+.search-field span { font-size: 0.82rem; font-weight: 600; color: var(--muted); }
 .search-field select { border: 0; background: transparent; font: inherit; font-size: 1.05rem; color: var(--ink); padding: 4px 0; cursor: pointer; }
 .search-button { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 10px; background: var(--honey); color: var(--on-honey); border: 0; border-radius: 12px; padding: 0 24px; min-height: 62px; font: inherit; font-size: 1.1rem; font-weight: 700; cursor: pointer; }
 .search-button:hover { background: var(--honey-deep); }
 
 @media (max-width: 760px) {
   .hero-shade { background: rgba(43, 30, 24, 0.50); }
-  .hero-inner { padding-top: 32px; padding-bottom: 40px; gap: 24px; flex-direction: column-reverse; }
+  .hero-inner { padding-top: 16px; padding-bottom: 28px; gap: 10px; flex-direction: column-reverse; }
   .hero-text { flex-basis: auto; width: 100%; text-align: center; }
   .hero .subline { margin-left: auto; margin-right: auto; }
-  .portrait-card { flex: 0 0 auto; width: 170px; padding: 6px; border-radius: 50%; }
-  .portrait-card img { height: 158px; border-radius: 50%; }
+  .portrait-card { flex: 0 0 auto; width: 96px; padding: 4px; border-radius: 50%; }
+  .portrait-card img { height: 88px; border-radius: 50%; }
   .portrait-card figcaption { display: none; }
-  .search-bar { flex-direction: column; text-align: left; }
-  .search-field, .search-where { flex: 0 0 auto; border-right: 0; border-bottom: 1px solid #EADFD1; padding: 8px 12px; }
-  .hero-roles { font-size: 0.82rem; }
+  .search-field, .search-where { flex: 0 0 auto; border-right: 0; border-bottom: 1px solid #EADFD1; padding: 4px 12px; }
+  .hero-roles { font-size: 0.85rem; margin-bottom: 0.3em; }
+  .hero-roles span { white-space: nowrap; }
+  .hero h1 { font-size: 1.8rem; margin-bottom: 0.3em; }
+  .hero .subline { font-size: 1rem; line-height: 1.5; max-width: 34ch; margin-bottom: 0; }
+  /* Search on phones: "Where" on its own row, "Max price" and "Beds" side by side */
+  .search-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 0.9rem; padding: 6px; text-align: left; }
+  .search-bar .search-where, .search-bar .search-button { grid-column: 1 / -1; }
+  .search-bar .search-field:nth-of-type(3) { border-left: 1px solid #EADFD1; }
+  .search-bar .search-button { margin-top: 6px; }
+  .search-field select { min-height: 40px; }
+  /* Bigger tap areas (at least 44px tall) */
+  .hero-alt-search { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; }
   .search-button { justify-content: center; min-height: 56px; }
 }
 
@@ -172,6 +189,7 @@ p { margin: 0 0 1em; }
 .contact-band-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
 .contact-band h2, .contact-band p { color: var(--on-honey); margin: 0; }
 .contact-band p { margin-top: 4px; }
+.contact-band-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
 .site-footer { background: var(--white); border-top: 1px solid var(--line); padding: 36px 0 24px; font-size: 0.95rem; }
 .footer-inner { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
@@ -181,12 +199,41 @@ p { margin: 0 0 1em; }
 .footer-links a { color: var(--ink); text-decoration: none; }
 .footer-links a:hover { color: var(--link); }
 .legal { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); }
-.legal p { font-size: 0.78rem; color: var(--muted); margin-bottom: 6px; }
+.legal p { font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
 
 /* Section helpers */
 .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
 .section-head h2 { margin-bottom: 0.2em; }
 .muted { color: var(--muted); margin: 0; }
+.section-foot-link { display: none; }
+
+/* "Text Tony" bar: phones only, fixed to the bottom of the screen */
+.text-bar { display: none; }
+
+@media (max-width: 760px) {
+  /* Areas: the "Browse all listings" link moves below the cards as a full-width button */
+  .section-head-link { display: none; }
+  .section-foot-link { display: block; text-align: center; margin-top: 18px; padding: 13px 22px; }
+  /* Bigger tap areas (at least 44px tall) */
+  .footer-links { gap: 4px 20px; }
+  .footer-links a, .footer-contact { display: inline-flex; align-items: center; min-height: 44px; }
+  .footer-inner p { margin: 0; }
+  .contact-band-actions { width: 100%; flex-direction: column; }
+  .contact-band-actions .btn { text-align: center; }
+  .text-bar {
+    display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 6;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(251, 246, 239, 0.96); border-top: 1px solid var(--line);
+    box-shadow: 0 -4px 16px rgba(59, 42, 34, 0.08);
+  }
+  .text-bar-button {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    background: var(--honey); color: var(--on-honey); min-height: 48px; font-size: 1.02rem; font-weight: 700;
+  }
+  .text-bar-button:hover { background: var(--honey-deep); }
+  /* Leave room at the bottom so the bar never covers the footer */
+  body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+}
 
 /* Area cards */
 .area-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
