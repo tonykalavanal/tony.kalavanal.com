@@ -71,7 +71,7 @@ def test_real_estate_pages_show_licensed_name_and_brokerage(site):
     for path in ["index.html", "listings/index.html", "buy-sell/index.html"]:
         html = read(site, path)
         assert "Tony Jose, REALTOR®" in html
-        assert "RE/MAX Nova" in html
+        assert "REMAX Nova" in html
 
 
 def test_listings_page_has_search_bar_linked_to_boldtrail(site):
@@ -159,9 +159,9 @@ def test_selling_card_goes_to_selling_section(site):
 
 
 def test_footer_does_not_credit_mls_to_brokerage(site):
-    # The MLS® system belongs to the real estate board, not RE/MAX Nova.
+    # The MLS® system belongs to the real estate board, not REMAX Nova.
     html = read(site, "index.html")
-    assert "RE/MAX Nova's MLS" not in html
+    assert "REMAX Nova's MLS" not in html
     assert "deemed reliable but not guaranteed" in html
 
 
@@ -201,7 +201,7 @@ def test_canonical_and_link_preview_tags(site):
 
 def test_homepage_title_names_licence_and_brokerage(site):
     home = (site / "index.html").read_text(encoding="utf-8")
-    assert "<title>Tony Jose, REALTOR® in Halifax | RE/MAX Nova | Tony Jose Kalavanal</title>" in home
+    assert "<title>Tony Jose, REALTOR® in Halifax | REMAX Nova | Tony Jose Kalavanal</title>" in home
     listings = (site / "listings" / "index.html").read_text(encoding="utf-8")
     assert "<title>Homes for sale in Halifax, Dartmouth and Bedford | Tony Jose, REALTOR®</title>" in listings
 
@@ -216,7 +216,8 @@ def test_homepage_structured_data_is_valid(site):
     data = json.loads(block.group(1))
     assert data["@type"] == "RealEstateAgent"
     assert data["name"] == "Tony Jose, REALTOR®"
-    assert data["parentOrganization"]["name"] == "RE/MAX Nova"
+    assert data["parentOrganization"]["name"] == "REMAX Nova"
+    assert data["telephone"] == "+1-902-440-9313"
     assert len(data["areaServed"]) == 9
     # only the homepage carries it
     assert "application/ld+json" not in (site / "about" / "index.html").read_text(encoding="utf-8")
@@ -374,3 +375,49 @@ def test_join_forwards_to_homebase_community(site):
 def test_join_is_not_in_sitemap(site):
     sitemap = (site / "sitemap.xml").read_text(encoding="utf-8")
     assert "/join/" not in sitemap
+
+
+def test_brokerage_written_without_slash(site):
+    # Decision (Dec 2026, brokerage review): write "REMAX Nova", never "RE/MAX Nova".
+    for page in site.rglob("*.html"):
+        text = page.read_text(encoding="utf-8")
+        assert "RE/MAX Nova" not in text, f"'RE/MAX Nova' found in {page.relative_to(site)}"
+
+
+def test_text_and_office_numbers_on_every_page(site):
+    # Tony prefers texts: every page offers "Text" (his number) in the footer and
+    # in the phone-only bar, plus the office number in the footer.
+    for page in site.rglob("*.html"):
+        rel = str(page.relative_to(site))
+        if rel.startswith("join/"):
+            continue  # a redirect, not a page
+        html = page.read_text(encoding="utf-8")
+        assert 'href="sms:+19024409313"' in html, rel
+        assert 'class="text-bar"' in html, rel
+        assert 'href="tel:+19024539300"' in html, rel
+
+
+def test_contact_band_offers_text_and_email(site):
+    html = read(site, "index.html")
+    band = html.split('class="contact-band"', 1)[1].split("</section>", 1)[0]
+    assert 'href="sms:+19024409313"' in band
+    assert "mailto:tonyjose@remaxnova.ca" in band
+
+
+def test_contact_page_offers_text(site):
+    html = read(site, "contact/index.html")
+    assert 'href="sms:+19024409313"' in html
+
+
+def test_text_bar_is_phone_only(site):
+    # Hidden by default; shown only inside the phone-size media query.
+    css = read(site, "theme/css/style.css")
+    assert ".text-bar { display: none; }" in css
+    phone = css.split("@media (max-width: 760px)")
+    assert any(".text-bar {" in block and "position: fixed" in block for block in phone[1:])
+
+
+def test_menu_button_is_big_enough_and_becomes_x(site):
+    css = read(site, "theme/css/style.css")
+    assert ".nav-toggle-label { display: block; width: 44px; height: 44px;" in css
+    assert ".nav-toggle:checked + .nav-toggle-label span::before { transform:" in css

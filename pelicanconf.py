@@ -18,7 +18,7 @@ DEFAULT_DATE_FORMAT = "%B %-d, %Y"
 
 # --- Who Tony is (used across templates) -----------------------------------
 LICENSED_NAME = "Tony Jose"            # name on the real-estate licence
-BROKERAGE = "RE/MAX Nova"
+BROKERAGE = "REMAX Nova"            # no slash, as the brokerage asked
 HEADLINE = "Real estate as a service, not a sale"
 SUBLINE = (
     "Honest advice and no pressure, whether you're ready now, "
@@ -28,6 +28,12 @@ ROLE_LINE = ["REALTOR®", "Software Engineer", "Startup Co-Founder"]
 HEADSHOT = "images/tony-headshot.jpg"  # replace the file to change the photo
 
 CONTACT_EMAIL = "tonyjose@remaxnova.ca"
+# Phone numbers. Tony prefers texts, so his own number is offered as "Text".
+# The office number is the brokerage's front desk.
+TEXT_PHONE = "902-440-9313"
+TEXT_PHONE_LINK = "sms:+19024409313"
+OFFICE_PHONE = "902-453-9300"
+OFFICE_PHONE_LINK = "tel:+19024539300"
 LINKEDIN_URL = "https://www.linkedin.com/in/tonykalavanal/"
 GITHUB_URL = "https://github.com/tonykalavanal"
 TEYOME_URL = "https://teyome.com"

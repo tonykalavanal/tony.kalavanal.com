@@ -7,7 +7,7 @@
   <div class="hero-shade"></div>
   <div class="container hero-inner">
     <div class="hero-text">
-      <p class="hero-roles">{{ ROLE_LINE|join(" · ") }}</p>
+      <p class="hero-roles">{% for role in ROLE_LINE %}<span>{{ role }}</span>{% if not loop.last %} · {% endif %}{% endfor %}</p>
       <h1>{{ HEADLINE }}</h1>
       <p class="subline">{{ SUBLINE }}</p>
       {% include "partials/search_form.html" %}
@@ -31,9 +31,11 @@
         <h2>Explore the areas I serve</h2>
         <p class="muted">Tap an area to see homes for sale there.</p>
       </div>
-      <a class="text-link" href="{{ SITEURL }}/listings/">Browse all listings →</a>
+      <a class="text-link section-head-link" href="{{ SITEURL }}/listings/">Browse all listings →</a>
     </div>
     {% include "partials/area_cards.html" %}
+    {# On phones the link moves below the cards, so it doesn't compete with the heading. #}
+    <a class="btn btn-quiet section-foot-link" href="{{ SITEURL }}/listings/">Browse all listings →</a>
   </div>
 </section>
 
