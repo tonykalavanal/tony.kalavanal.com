@@ -7,6 +7,7 @@ result on Windows, macOS and Linux.
 """
 
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -421,3 +422,63 @@ def test_menu_button_is_big_enough_and_becomes_x(site):
     css = read(site, "theme/css/style.css")
     assert ".nav-toggle-label { display: block; width: 44px; height: 44px;" in css
     assert ".nav-toggle:checked + .nav-toggle-label span::before { transform:" in css
+
+
+def test_homepage_shows_homebase_qr_with_invite_code(site):
+    html = read(site, "index.html")
+    join = html.split('id="join"', 1)[1].split("</section>", 1)[0]
+    assert "images/homebase-qr.svg" in join
+    assert "EB4V" in join
+    # Phones get a button that opens the community (same link as the QR code).
+    assert 'href="https://homebase.onelink.me/R47W/ow1gmjr3?' in join
+    assert (site / "images" / "homebase-qr.svg").exists()
+
+
+def test_homebase_qr_matches_the_community_link():
+    # The QR picture is made by scripts/make_qr.py from HOMEBASE_COMMUNITY_URL.
+    # Rebuilding it must give the same file, so the two never drift apart.
+    import importlib.util
+
+    svg = ROOT / "content" / "images" / "homebase-qr.svg"
+    before = svg.read_text(encoding="utf-8")
+    spec = importlib.util.spec_from_file_location("make_qr", ROOT / "scripts" / "make_qr.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    module.main()
+    assert svg.read_text(encoding="utf-8") == before, "run: python scripts/make_qr.py"
+
+
+def test_instagram_strip_on_homepage(site):
+    import json
+
+    posts = json.loads((ROOT / "data" / "instagram.json").read_text(encoding="utf-8"))["posts"]
+    assert posts
+    html = read(site, "index.html")
+    strip = html.split('class="section ig-section"', 1)[1].split("</section>", 1)[0]
+    for post in posts:
+        assert post["url"].startswith("https://www.instagram.com/")
+        assert f'href="{post["url"]}"' in strip
+        assert (site / post["image"]).exists(), post["image"]
+    # The loop is written twice; the copy is hidden from screen readers and the keyboard.
+    assert strip.count('class="ig-list"') == 2
+    assert 'aria-hidden="true"' in strip and 'tabindex="-1"' in strip
+
+
+def test_instagram_strip_respects_reduced_motion(site):
+    css = read(site, "theme/css/style.css")
+    reduced = css.split("@media (prefers-reduced-motion: reduce)", 1)[1].split("}\n}", 1)[0]
+    assert ".ig-track { animation: none; }" in reduced
+
+
+def test_instagram_in_footer(site):
+    html = read(site, "about/index.html")
+    assert 'href="https://www.instagram.com/tonyjosekalavanal/"' in html
+
+
+def test_no_instagram_token_in_repo():
+    # The token only ever lives in GitHub's Actions secrets.
+    for path in ROOT.rglob("*"):
+        if ".git" in path.parts or ".venv" in path.parts or not path.is_file() or path.suffix in {".jpg", ".png", ".ico"}:
+            continue
+        text = path.read_text(encoding="utf-8", errors="ignore")
+        assert not re.search(r"\bIG[A-Za-z0-9]{40,}", text), path
