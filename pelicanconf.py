@@ -5,6 +5,9 @@ Preview:         pelican --listen   (then open http://localhost:8000)
 Production build uses publishconf.py, which imports everything here.
 """
 
+import json
+from pathlib import Path
+
 AUTHOR = "Tony Jose Kalavanal"
 SITENAME = "Tony Jose Kalavanal"
 SITEURL = ""  # empty for local preview; set in publishconf.py
@@ -36,6 +39,7 @@ OFFICE_PHONE = "902-453-9300"
 OFFICE_PHONE_LINK = "tel:+19024539300"
 LINKEDIN_URL = "https://www.linkedin.com/in/tonykalavanal/"
 GITHUB_URL = "https://github.com/tonykalavanal"
+INSTAGRAM_URL = "https://www.instagram.com/tonyjosekalavanal/"
 TEYOME_URL = "https://teyome.com"
 HOMEBASE_URL = "https://homebaseplatform.com"
 # Homebase 15-minute walkthrough calendar (same link as every booking button on homebaseplatform.com)
@@ -120,6 +124,17 @@ HOMEBASE_COMMUNITY_URL = (
     "&deep_link_value=splash-screen&deep_link_sub1=register"
     "&deep_link_sub2=EB4V&af_sub1=EB4V"
 )
+HOMEBASE_INVITE_CODE = "EB4V"
+# QR code on the homepage: same code as the business card. Rebuild it with
+# scripts/make_qr.py whenever HOMEBASE_COMMUNITY_URL changes.
+HOMEBASE_QR = "images/homebase-qr.svg"
+
+# --- Instagram strip on the homepage -----------------------------------------
+# data/instagram.json lists the newest posts (image saved in content/images/
+# instagram/, link to the post). The nightly "Refresh Instagram posts" workflow
+# rewrites it with scripts/fetch_instagram.py; the site itself never calls Instagram.
+_INSTAGRAM_FILE = Path(__file__).resolve().parent / "data" / "instagram.json"
+INSTAGRAM_POSTS = json.loads(_INSTAGRAM_FILE.read_text(encoding="utf-8"))["posts"]
 
 DEFAULT_PAGINATION = False
 SUMMARY_MAX_LENGTH = 40
@@ -147,7 +162,7 @@ SITEMAP = {
 
 # Link previews (Open Graph) and Google's business details (schema.org)
 SOCIAL_IMAGE = "images/social-card.png"  # 1200x630, shown when the site is shared
-SAME_AS = [LINKEDIN_URL, GITHUB_URL, BOLDTRAIL_SITE]
+SAME_AS = [LINKEDIN_URL, GITHUB_URL, INSTAGRAM_URL, BOLDTRAIL_SITE]
 
 # No feeds while developing
 FEED_ALL_ATOM = None

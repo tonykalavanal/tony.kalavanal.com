@@ -1,0 +1,20 @@
+{# Homebase community invite: the same QR code as the back of the business card.
+   Computers show the QR code to scan with a phone; phones get a button instead,
+   because you can't scan your own screen. #}
+<section class="section join-section" id="join">
+  <div class="container">
+    <div class="join-card">
+      <figure class="join-qr">
+        <img src="{{ SITEURL }}/{{ HOMEBASE_QR }}" alt="QR code to join my community on Homebase" width="220" height="220" loading="lazy">
+        <figcaption>Scan with your phone camera</figcaption>
+      </figure>
+      <div class="join-text">
+        <p class="eyebrow">My community on Homebase</p>
+        <h2>Be first to hear about new listings</h2>
+        <p>Join my community for new listings, open houses and local events, sent to your phone straight from me. It's free, and you can leave any time.</p>
+        <a class="btn btn-primary join-button" href="{{ HOMEBASE_COMMUNITY_URL }}" rel="noopener">Join my community</a>
+        <p class="join-code">If it asks for a code, enter <strong>{{ HOMEBASE_INVITE_CODE }}</strong></p>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,3 +1,5 @@
 pelican[markdown]==4.12.0
 pelican-sitemap==1.2.2
 pytest>=8
+segno>=1.6  # Homebase QR picture (scripts/make_qr.py; a test checks it)
+pillow>=10  # Instagram strip pictures (scripts/fetch_instagram.py)

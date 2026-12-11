@@ -282,3 +282,46 @@ p { margin: 0 0 1em; }
 .post-card-image { display: block; width: 100%; height: auto; aspect-ratio: 5 / 3; object-fit: cover; }
 .post-card-body { padding: 20px; }
 .article-image { display: block; width: 100%; max-width: 720px; height: auto; border-radius: 18px; margin: 0 auto; }
+
+/* Homebase community invite (homepage). Same QR code as the business card. */
+.join-card { display: flex; gap: 40px; align-items: center; background: var(--white); border: 1px solid var(--line); border-radius: 24px; padding: 32px 40px; box-shadow: 0 10px 30px rgba(59, 42, 34, 0.06); }
+.join-qr { margin: 0; flex: 0 0 auto; text-align: center; }
+.join-qr img { display: block; width: 220px; height: 220px; padding: 10px; border: 2px solid var(--honey); border-radius: 18px; background: var(--white); }
+.join-qr figcaption { margin-top: 10px; font-size: 0.9rem; color: var(--muted); }
+.join-text { flex: 1 1 auto; }
+.join-text h2 { margin-bottom: 0.35em; }
+.join-code { margin: 14px 0 0; font-size: 0.95rem; color: var(--muted); }
+.join-code strong { color: var(--ink); letter-spacing: 0.08em; background: var(--soft); padding: 2px 8px; border-radius: 6px; }
+/* Computers: scan the code. Phones: tap the button (you can't scan your own screen). */
+.join-button { display: none; }
+@media (max-width: 760px) {
+  .join-card { flex-direction: column; text-align: center; padding: 26px 22px; gap: 0; }
+  .join-qr { display: none; }
+  .join-button { display: block; text-align: center; min-height: 48px; padding-top: 13px; }
+}
+
+/* Instagram strip (homepage): posts slide from right to left. */
+.ig-section { overflow: hidden; }
+.ig-section .section-head { align-items: flex-end; }
+.ig-follow { white-space: nowrap; }
+.ig-marquee { margin-top: 8px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+.ig-track { display: flex; width: max-content; animation: ig-scroll 60s linear infinite; }
+.ig-marquee:hover .ig-track, .ig-marquee:focus-within .ig-track { animation-play-state: paused; }
+.ig-list { display: flex; gap: 16px; list-style: none; margin: 0; padding: 0 16px 0 0; }
+.ig-tile { position: relative; display: block; width: 240px; border-radius: 16px; overflow: hidden; background: var(--soft); }
+.ig-tile img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; transition: transform 0.4s ease; }
+.ig-tile:hover img { transform: scale(1.04); }
+.ig-badge { position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: rgba(59, 42, 34, 0.7); color: var(--white); }
+@keyframes ig-scroll { to { transform: translateX(-50%); } }
+@media (max-width: 760px) {
+  .ig-section .section-head { flex-direction: column; align-items: flex-start; }
+  .ig-tile { width: 170px; }
+  .ig-list { gap: 12px; padding-right: 12px; }
+  .ig-track { animation-duration: 45s; }
+}
+/* People who turn off motion get a strip they can swipe instead. */
+@media (prefers-reduced-motion: reduce) {
+  .ig-track { animation: none; }
+  .ig-marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .ig-list[aria-hidden="true"] { display: none; }
+}

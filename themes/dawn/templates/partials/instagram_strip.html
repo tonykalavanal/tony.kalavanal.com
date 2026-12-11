@@ -1,0 +1,31 @@
+{# Instagram strip: the newest posts slide slowly from right to left.
+   The list is written twice so the loop has no gap; the second copy is hidden
+   from screen readers and keyboard users. Hovering or focusing pauses it, and
+   people who turn off motion in their settings get a strip they can swipe instead. #}
+{% if INSTAGRAM_POSTS %}
+<section class="section ig-section" aria-labelledby="ig-heading">
+  <div class="container section-head">
+    <div>
+      <p class="eyebrow">On Instagram</p>
+      <h2 id="ig-heading">Open houses, home tours and life in Halifax</h2>
+    </div>
+    <a class="btn btn-dark ig-follow" href="{{ INSTAGRAM_URL }}" rel="noopener">Follow @tonyjosekalavanal</a>
+  </div>
+  <div class="ig-marquee">
+    <div class="ig-track">
+      {% for copy in [1, 2] %}
+      <ul class="ig-list"{% if copy == 2 %} aria-hidden="true"{% endif %}>
+        {% for post in INSTAGRAM_POSTS %}
+        <li>
+          <a class="ig-tile" href="{{ post.url }}" rel="noopener"{% if copy == 2 %} tabindex="-1"{% endif %}>
+            <img src="{{ SITEURL }}/{{ post.image }}" alt="{% if copy == 1 %}{{ post.alt }}{% endif %}" width="240" height="320" loading="lazy">
+            {% if post.type == "reel" %}<span class="ig-badge" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>{% endif %}
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
