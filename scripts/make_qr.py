@@ -21,7 +21,8 @@ CODE = "EB4V"
 OUT = ROOT / "content" / "images" / "homebase-qr.svg"
 
 
-def main():
+def build_svg():
+    """The QR picture as SVG text (no file is written)."""
     # Error level H: the code still scans with the middle covered by the label.
     qr = segno.make(HOMEBASE_COMMUNITY_URL, error="h")
     border = 2
@@ -45,8 +46,12 @@ def main():
         f'font-size="{lh * 0.62:.2f}" fill="{INK}" shape-rendering="geometricPrecision">{CODE}</text>'
         "</svg>\n"
     )
-    OUT.write_text(svg, encoding="utf-8")
-    print(f"wrote {OUT.relative_to(ROOT)} ({size}x{size} modules)")
+    return svg
+
+
+def main():
+    OUT.write_text(build_svg(), encoding="utf-8")
+    print(f"wrote {OUT.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

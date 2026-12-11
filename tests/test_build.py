@@ -436,16 +436,15 @@ def test_homepage_shows_homebase_qr_with_invite_code(site):
 
 def test_homebase_qr_matches_the_community_link():
     # The QR picture is made by scripts/make_qr.py from HOMEBASE_COMMUNITY_URL.
-    # Rebuilding it must give the same file, so the two never drift apart.
+    # Rebuilding it must give the same picture, so the two never drift apart.
+    # Nothing is written: the test only compares.
     import importlib.util
 
     svg = ROOT / "content" / "images" / "homebase-qr.svg"
-    before = svg.read_text(encoding="utf-8")
     spec = importlib.util.spec_from_file_location("make_qr", ROOT / "scripts" / "make_qr.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    module.main()
-    assert svg.read_text(encoding="utf-8") == before, "run: python scripts/make_qr.py"
+    assert module.build_svg() == svg.read_text(encoding="utf-8"), "run: python scripts/make_qr.py"
 
 
 def test_instagram_strip_on_homepage(site):
